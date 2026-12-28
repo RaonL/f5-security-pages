@@ -1,4 +1,4 @@
-import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=c8e751cad73c7b00';
+import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=baa0c17ff453275b';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
@@ -159,8 +159,8 @@ function mail(){
 }
 function about(){
   show('수집·판정 기준',`<h2>공개 공지를 바탕으로 한 1차 검토</h2>
-  <p>CVE List에서 F5가 등록했거나 제조사가 F5로 명시된 공개 기록을 수집합니다. 외부 구성요소는 CVE 원문에 F5 K 문서 링크가 있거나 별도로 대조한 공지만 포함합니다. MyF5 전체 목록과 차이가 있을 수 있습니다. CISA KEV는 실제 악용이 알려진 취약점 목록입니다. 미등재 항목도 검토가 필요합니다.</p>
-  <p>한국 시간 03:23, 09:23, 15:23, 21:23에 6시간마다 공지를 확인합니다. GitHub 실행이 늦어질 수 있으며 수집 실패 시 마지막 정상 배포본을 유지합니다. 화면 날짜는 사이트 변경 시점입니다. MyF5에서만 제공하는 비공개 정보와 CVE가 없는 권고는 포함되지 않습니다.</p>
+  <p>CVE List에서 F5가 등록했거나 제조사가 F5로 명시된 공개 기록을 수집합니다. 외부 구성요소는 CVE 원문에 F5 K 문서 링크가 있거나 MyF5 제목에 CVE가 명시된 공지 또는 별도로 대조한 공지만 포함합니다. MyF5 전체 목록과 차이가 있을 수 있습니다. CISA KEV는 실제 악용이 알려진 취약점 목록입니다. 미등재 항목도 검토가 필요합니다.</p>
+  <p>매시 23분에 공지를 확인합니다. GitHub 실행이 늦어질 수 있으며 수집 실패 시 마지막 정상 배포본을 유지합니다. 화면 날짜는 사이트 변경 시점입니다. CVE가 연결되지 않은 공개 권고는 MyF5 목록에서 확인하세요.</p>
   <h3>점수와 날짜</h3><p>등록 기관의 CVSS v3.1과 v4.0 중 높은 기본 점수로 분류합니다. 두 항목 모두 기재되지 않은 공지는 점수 미기재로 표시합니다. 다른 CVSS 기준의 점수가 있을 수 있습니다. 최근 수정은 CVE 레코드의 최종 수정일을 기준으로 하며 메타데이터 변경도 포함됩니다. 최근 기간은 오늘을 포함한 한국 날짜입니다.</p>
   <h3>장비별 판정</h3><p>BIG-IP TMOS만 비교합니다. 설치 버전이 공지의 영향 범위 안에 있어도 모듈·설정 확인이 필요하면 조건 확인으로 표시합니다. ‘영향 없음 명시’는 공개 기록에 명시된 버전과 빌드에 한합니다. ‘수정 버전 일치’는 공식 릴리스 노트에서 확인한 정식 버전과 정확히 일치할 때만 표시합니다. 이후 버전에 대한 판정은 유추하지 않습니다. 버전 미기재, 모호한 범위, 확인되지 않은 핫픽스는 미확인입니다.</p>
   <p>장비와 소프트웨어의 지원 종료는 별도로 표시합니다. 일반 지원 일정만 반영하며 FIPS 예외와 개별 지원 계약, 하드웨어별 설치 호환성은 확인이 필요합니다.</p>
@@ -188,7 +188,7 @@ document.addEventListener('click',e=>{
   if(!items.length)return;
   const a=b?.dataset||{};
   if(a.star)return saveStar(a.star);
-  if(row){history.pushState(null,'','#'+row.dataset.id);goToHash();return}
+  if(row||a.open){history.pushState(null,'','#'+(a.open||row.dataset.id));goToHash();return}
   if('close'in a||a.do==='cancel')return modal.close();
   if(a.mode){reset(a.mode);if(mode==='mine')$('#fleet').scrollIntoView();else gotoList();return}
   if('stat'in a){
@@ -228,13 +228,62 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target===$('#q'))gotoList();
 });
 [...filters,'kev'].forEach(k=>{$('#'+k).onchange=()=>{page=1;if(k==='period'&&$('#period').value.startsWith('u'))$('#order').value='updated';render()}});
+function archiveView(a){
+  const byKey=new Map();
+  for(const i of items)for(const url of i.links){
+    const k=url.split('/').pop();
+    if(!byKey.has(k))byKey.set(k,[]);
+    byKey.get(k).push(i.id);
+  }
+  const rows=Object.entries(a.rows).sort((x,y)=>y[1][2].localeCompare(x[1][2]));
+  const kst=v=>v?new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'기록 없음';
+  show('MyF5 보안 공지',`<h2>K 문서 ${number(rows.length)}건</h2>
+  <p>RSS ${a.ok?a.received+'건 수신':'수신 실패 · 저장본 유지'} · 과거 수집 ${a.history==='ok'?'진행 중':'재확인 필요'} · CVE 연결 ${number(rows.filter(([k])=>byKey.has(k)).length)}건</p>
+  <p>마지막 RSS 성공(KST) ${esc(kst(a.success))}</p>
+  <p>매시 23분 조회 예정 · 원본 RSS는 일 단위로 갱신될 수 있습니다. 날짜는 목록 수정일 또는 RSS 제공일입니다. 과거 전체 수록 여부는 확인되지 않았습니다.</p>
+  <input id="kSearch" type="search" aria-label="MyF5 문서 검색" placeholder="K 번호, CVE, 제목 검색" style="width:100%;padding:12px">
+  <label><input type="checkbox" id="unlinked"> CVE 미연결만 보기</label><p id="kCount"></p><div id="kRows"></div>`,'');
+  const search=$('#kSearch');
+  search.value=$('#q').value;
+  const draw=()=>{
+    const q=search.value.toLowerCase().trim().split(/\s+/);
+    const matched=rows.filter(([k,r])=>(!$('#unlinked').checked||!byKey.has(k))&&q.every(w=>(r[0]+' '+(byKey.get(k)||[])).toLowerCase().includes(w)));
+    $('#kCount').textContent=number(matched.length)+'건';
+    let n=0;
+    $('#kRows').innerHTML='';
+    const more=()=>{
+      $('#moreK')?.remove();
+      for(const [k,[title,,updated]] of matched.slice(n,n+40)){
+        $('#kRows').insertAdjacentHTML('beforeend',`<p style="overflow-wrap:anywhere">${link('https://my.f5.com/manage/s/article/'+encodeURIComponent(k),title)}<br>${esc(updated)} · ${(byKey.get(k)||[]).map(id=>`<button data-open="${esc(id)}">${esc(id)}</button>`).join(' ')||'CVE 미연결'}</p>`);
+      }
+      n+=40;
+      if(n<matched.length){
+        $('#kRows').insertAdjacentHTML('beforeend','<button id="moreK">40건 더 보기</button>');
+        $('#moreK').onclick=more;
+      }
+    };
+    more();
+  };
+  search.oninput=$('#unlinked').onchange=draw;
+  draw();
+}
+
 async function load(){
   const [data,notes,lifeData,publication]=await Promise.all(['data','notes','lifecycle','published'].map(fetchData));
   db=lifeData;sources=data.sources;
   items=data.items.map(i=>enrich(i,notes));
   stamp=day(publication.published)+' '+new Date(publication.published).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour12:false,hour:'2-digit',minute:'2-digit'});
-  $('#stamp').textContent=`최근 반영 ${stamp} KST　·　6시간마다 확인${db.unavailable?'　·　지원 일정 일시 미확인':''}`;
+  $('#stamp').textContent=`최근 반영 ${stamp} KST　·　매시간 확인${db.unavailable?'　·　지원 일정 일시 미확인':''}`;
   $('#prod').insertAdjacentHTML('beforeend',unique(items.flatMap(i=>i.families)).sort().map(f=>`<option>${esc(f)}</option>`).join(''));
+  if(data.myf5){
+    const a=data.myf5;
+    const b=document.createElement('button');
+    b.id='myArchive';
+    $("#about").parentElement.style.flexWrap='wrap';
+    b.textContent='MyF5 공지 '+number(Object.keys(a.rows).length)+'건 ↗'+(a.ok?'':' · RSS 확인 필요');
+    b.onclick=()=>archiveView(a);
+    $('#about').before(b);
+  }
   $('#keep').checked=devices.length>0;
   chart();refreshDevices();render();goToHash();
 }
