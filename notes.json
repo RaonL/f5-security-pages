@@ -1,0 +1,113 @@
+{
+  "CVE-2026-144435": {
+    "summary": "AI Guardrails와 Red Team의 웹 관리 화면에서 높은 권한을 가진 사용자가 내부 HTTP 서비스에 접근할 수 있습니다. F5는 실제 악용 사례를 확인했습니다.",
+    "action": "웹 관리 권한과 내부 서비스 접근 이력을 우선 점검하세요. 영향 버전이면 F5 공지에서 배포 환경에 맞는 수정 절차를 확인하세요.",
+    "updated": "2026-12-10T18:05:08.801Z"
+  },
+  "CVE-2026-145717": {
+    "summary": "BIG-IP APM을 활성화하고 가상 서버에 VDI 프로파일을 연결한 경우 트래픽 처리 과정에서 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "가상 서버별 VDI 프로파일과 설치한 EHF의 전체 빌드명을 확인하세요. 즉시 패치하기 어렵다면 F5 지원팀에 완화용 iRule을 요청하세요.",
+    "updated": "2026-12-16T01:11:55.676Z"
+  },
+  "CVE-2026-121805": {
+    "summary": "가상 서버에서 PEM 가입자 정보를 처리하는 iRule을 사용하면 TMM이 종료되어 서비스가 중단되거나 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "BIG-IP는 PEM iRule과 ENG 빌드를 대조하세요. BIG-IP Next for Kubernetes와 CNF는 CVE의 모듈 표기가 본문과 달라 적용 조건과 EHF를 F5에 별도로 확인하세요.",
+    "updated": "2026-11-19T04:56:21.790Z"
+  },
+  "CVE-2026-94127": {
+    "summary": "가상 서버에 APM 접근 정책과 OAuth 프로파일을 연결하고 APM을 OAuth 인가 서버로 사용하면 원격 코드 실행 위험이 있습니다. Appliance 모드도 해당합니다.",
+    "action": "인가 서버 프로파일 없이 OAuth 클라이언트나 리소스 서버로만 사용하면 이 취약점의 대상에서 제외됩니다. 패치 전 완화용 iRule은 F5 지원팀에 요청하세요.",
+    "updated": "2026-09-23T03:55:44.614Z",
+    "fixes": "BIG-IP 21.1.0.3 · 17.5.1.10 · 17.1.3.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-21-1-0-4.html"
+  },
+  "CVE-2026-41225": {
+    "summary": "iControl REST에서 Manager 이상의 권한으로 인증한 사용자가 설정 객체를 통해 임의 명령을 실행할 수 있습니다.",
+    "action": "관리 계정의 역할과 설정 변경 이력을 점검하세요. F5의 CVE 기록은 21.1.0부터 영향 없음으로 분류하며 16.1 계열에는 수정 버전을 명시하지 않았습니다.",
+    "updated": "2026-12-21T16:58:08.990Z"
+  },
+  "CVE-2025-53521": {
+    "summary": "가상 서버에 BIG-IP APM 접근 정책을 연결한 경우 원격 코드 실행 위험이 있습니다.",
+    "action": "접근 정책을 연결한 가상 서버를 파악하고 현재 계열의 수정 버전을 확인하세요. 지원이 끝난 계열은 유지보수 가능한 버전으로 전환을 검토하세요.",
+    "updated": "2026-03-31T16:04:27.360Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html"
+  },
+  "CVE-2025-53868": {
+    "summary": "BIG-IP Appliance 모드에서 SCP·SFTP 접근 권한을 가진 고권한 사용자가 시스템의 제한을 우회할 수 있습니다.",
+    "action": "Appliance 모드 사용 여부와 파일 전송 권한을 확인하세요. 17.1 외 계열은 해당 버전의 공지에서 수정 내역을 확인하세요.",
+    "updated": "2026-03-04T16:30:50.932Z",
+    "fixes": "BIG-IP 17.1 계열에서 확인한 수정 버전은 17.1.3.1입니다.",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-3-7.html"
+  },
+  "CVE-2024-24989": {
+    "summary": "NGINX Plus와 NGINX Open Source에서 HTTP/3 QUIC 모듈을 사용하면 워커 프로세스가 종료될 수 있습니다.",
+    "action": "실제 서비스의 HTTP/3 사용 여부를 확인하세요. Open Source 1.25.3이 해당하며 Plus는 R31의 패치 수준을 F5 공지와 대조하세요.",
+    "updated": "2025-05-12T15:07:40.892Z",
+    "fixes": "NGINX Open Source 1.25.4부터 이 취약점의 영향을 받지 않습니다.",
+    "source": "https://nginx.org/en/security_advisories.html"
+  },
+  "CVE-2023-46748": {
+    "summary": "BIG-IP 관리 화면에 로그인한 사용자가 SQL 삽입 취약점을 통해 시스템 명령을 실행할 수 있습니다.",
+    "action": "관리 포트와 Self IP를 통한 관리 화면 접근을 제한하고 계정 권한을 점검하세요. 설치한 ENG 빌드나 정식 릴리스의 수정 내역을 대조하세요.",
+    "updated": "2025-10-21T23:05:33.293Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1.1 · 16.1.4.2 · 15.1.10.3",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html"
+  },
+  "CVE-2023-46747": {
+    "summary": "BIG-IP 관리 화면의 인증을 우회해 시스템 명령을 실행할 수 있습니다. 관리 포트와 Self IP를 통한 접근이 모두 점검 대상입니다.",
+    "action": "관리 화면을 신뢰할 수 있는 관리망으로 제한하세요. 버전 번호와 설치한 핫픽스의 전체 빌드명을 F5 공지 및 릴리스 노트와 대조하세요.",
+    "updated": "2025-10-21T23:05:33.431Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1.1 · 16.1.4.2 · 15.1.10.3",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html"
+  },
+  "CVE-2022-1388": {
+    "summary": "BIG-IP의 관리용 API인 iControl REST에서 인증을 우회할 수 있습니다.",
+    "action": "관리 API 접근 범위를 제한하고 사용 중인 계열의 수정 내역을 확인하세요. F5는 12.1과 11.6 계열 전체를 영향 대상으로 설명합니다.",
+    "updated": "2025-10-21T23:15:40.370Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html"
+  },
+  "CVE-2021-23017": {
+    "summary": "NGINX의 DNS 응답 처리 중 메모리 손상이 발생해 워커 프로세스가 종료될 수 있습니다.",
+    "action": "NGINX의 resolver 설정과 사용하는 DNS 서버를 확인하세요. NGINX Plus는 R23 P1과 R24 P1 등 제품별 패치 수준을 별도로 확인하세요.",
+    "updated": "2024-08-03T18:58:26.413Z",
+    "fixes": "NGINX Open Source 1.20.1 · 1.21.0",
+    "source": "https://nginx.org/en/security_advisories.html"
+  },
+  "CVE-2021-22991": {
+    "summary": "BIG-IP 가상 서버에서 TMM이 URI를 정규화하는 과정에 오류가 발생해 서비스가 중단될 수 있습니다. 특정 조건에서는 URL 접근 제어 우회 가능성도 있습니다.",
+    "action": "가상 서버의 URI 처리와 URL 접근 제어 사용 여부를 확인하고 각 장비의 설치 버전을 수정 내역과 대조하세요.",
+    "updated": "2025-10-21T23:25:50.646Z",
+    "fixes": "BIG-IP 16.1.0 · 16.0.1.1 · 15.1.2.1 · 14.1.4 · 13.1.3.6 · 12.1.5.3",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html"
+  },
+  "CVE-2021-22986": {
+    "summary": "BIG-IP와 BIG-IQ의 iControl REST 관리 인터페이스에서 인증 없이 원격으로 명령을 실행할 수 있습니다.",
+    "action": "관리 API 접근을 제한하고 두 제품의 버전을 각각 점검하세요. 아래 수정 내역은 BIG-IP에 해당하며 BIG-IQ는 별도 공지를 확인하세요.",
+    "updated": "2025-10-21T23:25:50.810Z",
+    "fixes": "BIG-IP 16.1.0 · 16.0.1.1 · 15.1.2.1 · 14.1.4 · 13.1.3.6 · 12.1.5.3",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html"
+  },
+  "CVE-2020-5902": {
+    "summary": "BIG-IP의 웹 관리 화면인 TMUI에서 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "관리 화면 접근을 제한하고 설치 버전을 F5 공지와 대조하세요. 지원이 끝난 계열은 현재 지원되는 버전으로 전환을 검토하세요.",
+    "updated": "2025-10-21T23:35:41.409Z",
+    "fixes": "BIG-IP 14.1 계열에서 확인한 수정 버전은 14.1.2.6입니다.",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-2-8.html"
+  },
+  "CVE-2019-6591": {
+    "summary": "BIG-IP APM에서 Full Webtop을 구성하면 로그인한 사용자의 리소스 정보 화면에 반사형 스크립트 삽입 위험이 있습니다.",
+    "action": "APM에서 Full Webtop을 제공하는지 확인하세요. 12.1·13.0·13.1·14.0 계열은 원문의 버전 범위를 각각 대조하세요.",
+    "updated": "2024-09-17T04:08:56.646Z",
+    "fixes": "BIG-IP 14.0 계열에서 확인한 수정 버전은 14.0.0.5입니다.",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-0-1.html"
+  },
+  "CVE-2017-6162": {
+    "summary": "TCP 프로파일이 연결된 가상 서버에서 TMM이 재시작되어 트래픽 처리가 중단되거나 이중화 장비가 절체될 수 있습니다.",
+    "action": "CVE 버전 표에 깨진 문자가 있습니다. 본문에 기재된 11.2.1, 11.4.0~11.5.4, 11.6.0~11.6.1, 12.0.0~12.1.2를 F5 공지와 대조하세요.",
+    "updated": "2024-09-16T17:23:25.794Z",
+    "fixes": "BIG-IP 11.6.2 릴리스 노트에서 수정 사항을 확인할 수 있습니다.",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-11-6-2.html"
+  }
+}

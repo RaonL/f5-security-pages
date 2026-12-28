@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>F5 보안 취약점 모니터링 | Security Tracker</title>
+<meta name="description" content="F5 제품의 공개 CVE와 CISA KEV를 검색하고 BIG-IP 장비별 영향 버전과 조치 사항을 검토하세요.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#list">공지 목록으로 이동</a>
+<header><div class="wrap top">
+<a href="./" class="brand"><img src="mark.svg" width="39" height="39" alt="F5">Security Tracker</a>
+<nav aria-label="조회"><button data-mode="all" aria-pressed="true">보안 공지</button><button data-mode="mine">내 장비 <span id="qty">0</span></button><button data-mode="saved">저장함</button></nav>
+<div class="links"><a href="https://raonl.github.io/f5-solutions-pages/">Solution Hub ↗</a><a href="https://raonl.github.io/f5-lifecycle-pages/">Lifecycle Tracker ↗</a><a href="https://raonl.github.io/RFQ/">RFQ ↗</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap cover">
+<div><div class="eyebrow">F5 SECURITY TRACKER</div>
+<h1>F5 보안 취약점 모니터링</h1>
+<p>제품별 보안 공지를 찾고, 운영 중인 BIG-IP 버전의 영향을 확인하세요.</p>
+<div class="quick"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" id="q" maxlength="120" aria-label="공지 검색" placeholder="CVE 번호, K 문서, 제품명, 모듈 검색"><kbd>/</kbd></label>
+<button class="primary" id="new">＋ 장비 등록</button></div></div>
+<figure><figcaption>월별 신규 공개 <small>최근 6개월 · 건</small></figcaption><div id="chart"></div></figure>
+</div></section>
+<div class="wrap stage">
+<div class="meta"><span id="stamp" role="status">공개 CVE와 CISA KEV 데이터를 불러오는 중입니다.</span><button id="about">수집·판정 기준 ⓘ</button></div>
+<noscript>자바스크립트를 사용해야 공지를 검색할 수 있습니다.</noscript>
+<section id="stats" aria-label="전체 공지 통계와 빠른 필터"></section>
+<section id="fleet" hidden><div class="title"><h2>내 BIG-IP 장비</h2><button id="another" class="minor">＋ 추가</button></div>
+<p>이 브라우저에서만 비교합니다. 실제 장비에 접속하지 않습니다. 고객명과 IP 대신 별칭을 사용하세요.</p>
+<div id="units"></div><label class="remember"><input type="checkbox" id="keep"> 이 기기에 장비 목록 저장</label></section>
+<section id="list" tabindex="-1"><div class="title"><h2><span id="viewName">전체 보안 공지</span> <span id="count"></span></h2><button id="clear">필터 초기화 ↺</button></div>
+<div class="filters">
+<select id="prod" aria-label="제품군"><option value="">전체 제품</option></select>
+<select id="severity" aria-label="심각도"><option value="">전체 심각도</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>None</option><option>미평가</option></select>
+<select id="period" aria-label="기간"><option value="">전체 기간</option><option value="7">최근 7일 공개</option><option value="30">최근 30일 공개</option><option value="u7">최근 7일 수정</option><option value="u30">최근 30일 수정</option></select>
+<select id="impact" aria-label="장비 판정" hidden><option value="">모든 판정</option><option value="review">영향 범위·조건 확인</option><option value="affected">영향 범위</option><option value="conditional">조건 확인</option><option value="fixed">영향 없음 명시</option><option value="unknown">미확인</option></select>
+<label class="kevOnly"><input type="checkbox" id="kev"> CISA KEV</label>
+<select id="order" aria-label="정렬"><option value="published">최신 공개순</option><option value="updated">최근 수정순</option><option value="score">점수 높은 순</option></select></div>
+<div id="results" aria-live="polite"></div><div id="pagination" aria-label="페이지 선택"></div></section>
+</div></main>
+<footer><div class="wrap"><b>F5 Security Tracker</b> · 비공식 한국어 가이드 <p>최종 조치 전 MyF5에서 적용 조건과 수정 버전을 확인하세요. 지원 종료 버전은 평가에서 빠질 수 있습니다.</p>
+<div class="links"><a href="https://my.f5.com/manage/s/new-updated-articles" target="_blank" rel="noopener">MyF5 ↗</a><a href="https://github.com/CVEProject/cvelistV5" target="_blank" rel="noopener">CVE List ↗</a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV ↗</a><a href="LICENSES.txt">라이선스</a></div></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="toolbar"><strong id="dialogTitle"></strong><button data-close aria-label="닫기">×</button></div><div id="contents"></div><div id="actions"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
