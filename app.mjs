@@ -1,4 +1,4 @@
-import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=1bc33b342701e789';
+import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=c8e751cad73c7b00';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
@@ -67,7 +67,7 @@ function render(){
     const impactTags=mode==='mine'?matches.get(i.id).map((a,n)=>tag(devices[n].name+' · '+a.name,a.status+' flag')).join(''):'';
     const star=bookmarks.has(i.id);
     return `<article class="line" data-id="${i.id}"><div><button class="id" data-open="${i.id}">${i.id}</button><div>${i.kev?tag('CISA KEV','kev flag'):''}${periodMatch(i,'7',today)?tag('신규','blue flag'):periodMatch(i,'u7',today)?tag('수정','blue flag'):''}</div></div>
-    <div>${badge(i)}</div><div><div class="headline">${esc(i.subject)} <small>${i.links[0]?esc(i.links[0].split('/').pop()):''}</small></div><span class="sub abstract">${esc(i.note?.summary||i.kind)}</span>${impactTags}</div>
+    <div>${badge(i)}</div><div><div class="headline">${esc(i.subject)} <small>${i.links[0]?esc(i.links[0].split('/').pop()):''}</small></div><span class="sub abstract">${esc(i.component?'외부 구성요소 · TMOS 별도 검토':i.note?.summary||i.kind)}</span>${impactTags}</div>
     <time><i>공개 </i>${i.date}</time><time><i>수정 </i>${i.revised}</time><button class="star" aria-pressed="${star}" aria-label="${i.id} 저장" data-star="${i.id}">${star?'★':'☆'}</button></article>`
   }).join(''):`<div class="empty"><h3>${mode==='mine'&&!devices.length?'장비를 등록하면 적용 조건을 비교합니다.':mode==='saved'&&!bookmarks.size?'저장한 공지가 없습니다.':'조건에 맞는 공지가 없습니다.'}</h3><p>${mode==='saved'?'공지의 별표를 눌러 이 브라우저에 저장하세요.':'검색 결과가 없어도 영향이 없다고 단정할 수 없습니다.'}</p>${mode==='mine'&&!devices.length?btn('new','장비 등록','primary'):btn('all','전체 공지 보기')}</div>`;
   const start=Math.max(1,Math.min(last-4,page-2));
@@ -129,6 +129,16 @@ function review(i){
 function detail(i){
   selected=i;
   const advisory=i.links.map(l=>link(l,'F5 '+l.split('/').pop())).join('');
+  if(i.component){
+    show(i.id,`<div class="flex">${tag('외부 구성요소','blue')}${badge(i)}${i.kev?tag('CISA KEV · '+i.kev,'kev'):''}</div>
+    <h2>${esc(i.component)} · ${esc(i.title)}</h2><p>공개 ${i.date} · 수정 ${i.revised} (KST) · ${esc(i.cna)}</p>
+    <div class="note">${esc(summary(i))} BIG-IP 장비별 자동 판정에서 제외됩니다.</div>
+    <h3>공식 자료</h3><div class="flex">${advisory}${link(cvref(i),'CVE 기록')}</div>
+    <p>${esc(action(i))}</p><h3>구성요소 버전 범위</h3>${i.affected.map(coverage).join('')||'원문 확인 필요'}
+    <details><summary>등록 기관의 설명 원문</summary><p class="literal">${esc(i.description)}</p></details>`,
+    btn('save',bookmarks.has(i.id)?'★ 저장 해제':'☆ 저장')+btn('copyurl','링크 복사')+btn('print','인쇄 / PDF')+btn('draft','고객 메일 초안','primary'));
+    return;
+  }
   const workaround=i.workaround&&!/change_me/i.test(i.workaround)&&!/^(?:none|n\/a)\.?$/i.test(i.workaround)?'<p class="literal">'+esc(i.workaround)+'</p>':'<p>이 CVE 기록에서 별도의 완화 조치를 확인하지 못했습니다. F5 원문을 확인하세요.</p>';
   show(i.id,`<div class="flex">${badge(i)}${i.kev?tag('CISA KEV · '+i.kev,'kev'):''}${tag('CVSS v3.1  '+score(i.cvss31))}${tag('CVSS v4.0  '+score(i.cvss40))}</div>
   <h2>${esc(i.subject)}</h2><span class="sub">공개 ${i.date} · 수정 ${i.revised} (KST) · 등록 기관 ${esc(i.cna||'미기재')}</span>
@@ -149,7 +159,7 @@ function mail(){
 }
 function about(){
   show('수집·판정 기준',`<h2>공개 공지를 바탕으로 한 1차 검토</h2>
-  <p>CVE List에서 F5가 등록했거나 제조사가 F5로 명시된 공개 기록을 수집합니다. CISA KEV는 실제 악용이 알려진 취약점 목록입니다. 미등재 항목도 검토가 필요합니다.</p>
+  <p>CVE List에서 F5가 등록했거나 제조사가 F5로 명시된 공개 기록을 수집합니다. 외부 구성요소는 CVE 원문에 F5 K 문서 링크가 있거나 별도로 대조한 공지만 포함합니다. MyF5 전체 목록과 차이가 있을 수 있습니다. CISA KEV는 실제 악용이 알려진 취약점 목록입니다. 미등재 항목도 검토가 필요합니다.</p>
   <p>한국 시간 03:23, 09:23, 15:23, 21:23에 6시간마다 공지를 확인합니다. GitHub 실행이 늦어질 수 있으며 수집 실패 시 마지막 정상 배포본을 유지합니다. 화면 날짜는 사이트 변경 시점입니다. MyF5에서만 제공하는 비공개 정보와 CVE가 없는 권고는 포함되지 않습니다.</p>
   <h3>점수와 날짜</h3><p>등록 기관의 CVSS v3.1과 v4.0 중 높은 기본 점수로 분류합니다. 두 항목 모두 기재되지 않은 공지는 점수 미기재로 표시합니다. 다른 CVSS 기준의 점수가 있을 수 있습니다. 최근 수정은 CVE 레코드의 최종 수정일을 기준으로 하며 메타데이터 변경도 포함됩니다. 최근 기간은 오늘을 포함한 한국 날짜입니다.</p>
   <h3>장비별 판정</h3><p>BIG-IP TMOS만 비교합니다. 설치 버전이 공지의 영향 범위 안에 있어도 모듈·설정 확인이 필요하면 조건 확인으로 표시합니다. ‘영향 없음 명시’는 공개 기록에 명시된 버전과 빌드에 한합니다. ‘수정 버전 일치’는 공식 릴리스 노트에서 확인한 정식 버전과 정확히 일치할 때만 표시합니다. 이후 버전에 대한 판정은 유추하지 않습니다. 버전 미기재, 모호한 범위, 확인되지 않은 핫픽스는 미확인입니다.</p>
@@ -233,4 +243,3 @@ load().catch(error=>{
   $('#stamp').textContent='공지 데이터를 읽지 못했습니다. 새로고침하거나 MyF5에서 확인하세요.';
   results.innerHTML='<div class="empty"><a class="source" href="https://my.f5.com/manage/s/new-updated-articles">MyF5 열기 ↗</a></div>';
 });
-

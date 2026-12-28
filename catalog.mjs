@@ -1,4 +1,4 @@
-import {assess,fixList} from './rules.mjs?v=1bc33b342701e789';
+import {assess,fixList} from './rules.mjs?v=c8e751cad73c7b00';
 
 export const names={affected:'영향 범위',conditional:'조건 확인',fixed:'영향 없음 명시',unknown:'미확인',other:'다른 제품'};
 export const modules='LTM APM AFM WAF DNS PEM CGNAT SSLO SWG FPS AVR AAM'.split(' ');
@@ -46,6 +46,10 @@ export function enrich(i,notes){
   const t=i.title.replace(/ vulnerability$/i,'').trim();
   i.subject=(t && t.length<80 && !/^n\/a|^CVE-|^미기재/i.test(t)?t:i.products.slice(0,70));
   if(i.mods && i.mods.length<24 && !i.subject.toLowerCase().includes(i.mods.toLowerCase()))i.subject+=' '+i.mods;
+  if(i.component){
+    i.families=['외부 구성요소',i.component];
+    i.subject=i.component+' · '+i.subject;
+  }
   i.query=[i.id,i.products,i.mods,i.description,i.title,i.kind,i.note?.summary,i.note?.action,i.note?.fixes,...i.links,...i.families].join(' ').toLowerCase();
   return i;
 }
@@ -65,9 +69,10 @@ export function range(v){
   return x;
 }
 export const vstatus=s=>({affected:'영향',unaffected:'영향 없음',unknown:'미확인'}[s]||'미확인');
-export const summary=i=>i.note?.summary||`${i.subject} 관련 공지입니다. ${i.kind==='적용 조건 확인'?'영향 제품과 상세 설정 조건을 원문에서 확인하세요.':i.kind+'과 관련된 제품 버전과 설정을 확인하세요.'}`;
-export const action=i=>i.note?.action||'MyF5에서 사용 중인 버전 계열의 수정 릴리스와 임시 조치 제공 여부를 확인하세요. 지원이 종료된 버전은 전환 가능 여부도 함께 검토하세요.';
+export const summary=i=>i.component?'외부 구성요소 공지입니다. F5 제품의 영향 여부와 보호 대상 서버의 취약 여부는 각각 확인하세요.':i.note?.summary||`${i.subject} 관련 공지입니다. ${i.kind==='적용 조건 확인'?'영향 제품과 상세 설정 조건을 원문에서 확인하세요.':i.kind+'과 관련된 제품 버전과 설정을 확인하세요.'}`;
+export const action=i=>i.component?'구성요소 공급사의 수정 버전을 확인하고 MyF5에서 제품별 영향과 완화 조건을 대조하세요.':i.note?.action||'MyF5에서 사용 중인 버전 계열의 수정 릴리스와 임시 조치 제공 여부를 확인하세요. 지원이 종료된 버전은 전환 가능 여부도 함께 검토하세요.';
 export function compare(i,d) {
+  if(i.component)return {status:'other',name:'별도 검토',reason:'외부 구성요소의 버전은 TMOS와 직접 비교할 수 없습니다.',fixes:[]};
   const a=assess(i,d);
   const version=d.version.trim().replace(/^v/i,'');
   const train=version.split('.').slice(0,2).join('.');
@@ -84,6 +89,7 @@ export function compare(i,d) {
   return {...a,name:names[a.status]};
 }
 export function draft(i,devices,db,today){
+  if(i.component)return [`[외부 구성요소 보안 공지] ${i.id} · ${i.component}`,'','안녕하세요.',i.title,summary(i),action(i),...i.links,cvref(i)].join('\n');
   const lines=[`[F5 보안 공지] ${i.id} · ${i.subject}`,'','안녕하세요.','',`${today} 기준으로 F5 보안 공지와 검토 사항을 안내드립니다.`,'',summary(i),`공개일 ${i.date}  /  수정일 ${i.revised}  /  CVSS v3.1 ${score(i.cvss31)}  /  v4.0 ${score(i.cvss40)}`];
   if(i.kev)lines.push('CISA에서 실제 악용 사례를 확인한 취약점입니다. 우선 검토를 권장합니다.');
   if(devices.length)lines.push('','[장비별 검토]');
