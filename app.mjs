@@ -1,4 +1,4 @@
-import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=baa0c17ff453275b';
+import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=282a86c17a8509c3';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
@@ -239,6 +239,8 @@ function archiveView(a){
   const kst=v=>v?new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'기록 없음';
   show('MyF5 보안 공지',`<h2>K 문서 ${number(rows.length)}건</h2>
   <p>RSS ${a.ok?a.received+'건 수신':'수신 실패 · 저장본 유지'} · 과거 수집 ${a.history==='ok'?'진행 중':'재확인 필요'} · CVE 연결 ${number(rows.filter(([k])=>byKey.has(k)).length)}건</p>
+  <p>이번 실행 신규 ${number(a.added||0)}건 · 변경 ${number(a.changed||0)}건 · 가장 오래된 수정일 또는 RSS 날짜 ${esc(a.oldest||'—')}</p>
+  ${a.issue?'<p>수집 지연 '+esc(a.issue)+' · 다음 실행 때 재시도합니다.</p>':''}
   <p>마지막 RSS 성공(KST) ${esc(kst(a.success))}</p>
   <p>매시 23분 조회 예정 · 원본 RSS는 일 단위로 갱신될 수 있습니다. 날짜는 목록 수정일 또는 RSS 제공일입니다. 과거 전체 수록 여부는 확인되지 않았습니다.</p>
   <input id="kSearch" type="search" aria-label="MyF5 문서 검색" placeholder="K 번호, CVE, 제목 검색" style="width:100%;padding:12px">
@@ -280,7 +282,7 @@ async function load(){
     const b=document.createElement('button');
     b.id='myArchive';
     $("#about").parentElement.style.flexWrap='wrap';
-    b.textContent='MyF5 공지 '+number(Object.keys(a.rows).length)+'건 ↗'+(a.ok?'':' · RSS 확인 필요');
+    b.textContent='MyF5 공지 '+number(Object.keys(a.rows).length)+'건 ↗'+(a.ok?(a.history==='ok'?'':' · 과거 수집 지연'):' · RSS 확인 필요');
     b.onclick=()=>archiveView(a);
     $('#about').before(b);
   }
