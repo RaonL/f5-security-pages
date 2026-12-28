@@ -1,4 +1,4 @@
-import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs';
+import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,range,vstatus,summary,action,cvref,draft} from './catalog.mjs?v=6c7d6b30a6e6ace8';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
