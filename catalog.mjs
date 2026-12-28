@@ -40,13 +40,13 @@ export function enrich(i,notes){
   i.date=day(i.published);i.revised=day(i.updated);
   i.level=level(i.score);
   i.products=unique(i.affected.map(a=>a.product)).join(' · ')||'제품 미기재';
-  i.mods=unique(i.affected.flatMap(a=>a.modules)).join(' · ');
+  i.mods=unique(i.affected.flatMap(a=>a.modules).filter(x=>!/^(all|all modules|n\/a)$/i.test(x))).join(' · ');
   i.families=unique(i.affected.map(a=>family(a.product)));if(!i.families.length)i.families=[family(i.title)];
   i.kind=kinds.find(([re])=>re.test(i.title+' '+i.description))?.[1]||'적용 조건 확인';
   const t=i.title.replace(/ vulnerability$/i,'').trim();
   i.subject=(t && t.length<80 && !/^n\/a|^CVE-|^미기재/i.test(t)?t:i.products.slice(0,70));
   if(i.mods && i.mods.length<24 && !i.subject.toLowerCase().includes(i.mods.toLowerCase()))i.subject+=' '+i.mods;
-  i.query=[i.id,i.products,i.mods,i.description,i.title,i.kind,i.note?.summary,...i.links,...i.families].join(' ').toLowerCase();
+  i.query=[i.id,i.products,i.mods,i.description,i.title,i.kind,i.note?.summary,i.note?.action,i.note?.fixes,...i.links,...i.families].join(' ').toLowerCase();
   return i;
 }
 export function life(device,db,today){
@@ -69,6 +69,18 @@ export const summary=i=>i.note?.summary||`${i.subject} 관련 공지입니다. $
 export const action=i=>i.note?.action||'MyF5에서 사용 중인 버전 계열의 수정 릴리스와 임시 조치 제공 여부를 확인하세요. 지원이 종료된 버전은 전환 가능 여부도 함께 검토하세요.';
 export function compare(i,d) {
   const a=assess(i,d);
+  const version=d.version.trim().replace(/^v/i,'');
+  const train=version.split('.').slice(0,2).join('.');
+  if (i.note?.conflict?.some(v=>v.startsWith(train+'.'))) {
+    return {status:'unknown',name:names.unknown,reason:'CVE와 릴리스 노트의 적용 범위가 일부 달라 F5 확인이 필요합니다.',fixes:[]};
+  }
+  const exact=i.note?.fixedTMOS?.includes(version);
+  if(exact && a.status==='unknown'){
+    return {status:'fixed',name:'수정 버전 일치',reason:'설치 버전이 BIG-IP 공식 릴리스 노트의 수정 버전과 일치합니다.',fixes:[]};
+  }
+  if(exact && ['conditional','affected'].includes(a.status)){
+    return {status:'unknown',name:names.unknown,reason:'CVE와 릴리스 노트의 적용 범위가 달라 F5 확인이 필요합니다.',fixes:[]};
+  }
   return {...a,name:names[a.status]};
 }
 export function draft(i,devices,db,today){
@@ -87,6 +99,7 @@ export function draft(i,devices,db,today){
     lines.push(`${a.product} ${a.modules.join(' · ')}  |  ${labels.join(', ')||'원문 확인 필요'}`,...fixList(a).map(f=>'- '+f));
   }
   lines.push('','[권고 사항]',action(i));
+  if(i.note?.reviewSource)lines.push(i.note.reviewSource);
   if(i.note?.fixes)lines.push(i.note.fixes,i.note.source);
   lines.push('영향 범위의 상한은 수정 버전을 보증하지 않습니다. 지원 종료 버전이나 미기재 버전은 별도 확인이 필요합니다.','','[참고 자료]',...i.links,cvref(i),'','감사합니다.');
   return lines.join('\n');

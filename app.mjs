@@ -2,14 +2,14 @@ import {compare,day,number,score,names,modules,unique,periodMatch,enrich,life,ra
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
-const badge=i=>tag(i.level+(i.score==null?'':'  '+score(i.score)),i.level);
+const badge=i=>tag(i.score==null?'점수 미기재':i.level+'  '+score(i.score),i.level);
 const link=(url,label)=>`<a href="${esc(url)}" class="source" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const btn=(k,s,c='minor')=>`<button type="button" data-do="${k}" class="${c}">${s}</button>`;
 const read=k=>{try{const x=JSON.parse(localStorage.getItem('f5st:'+k));if(Array.isArray(x))return x;}catch{}return []};
 const save=(k,x)=>{try{if(x)localStorage.setItem('f5st:'+k,JSON.stringify(x));else localStorage.removeItem('f5st:'+k)}catch{alert('이 브라우저에서는 저장할 수 없습니다. 현재 화면에서만 사용합니다.')}};
 const valid=d=>d&&['name','version','model'].every(k=>typeof d[k]==='string')&&Array.isArray(d.modules)&&d.modules.every(m=>modules.includes(m));
 const bookmarks=new Set(read('saved').filter(v=>typeof v==='string'));
-let devices=read('units').filter(valid),items=[],sources={cve:"",kev:""},db={models:[],hardware:[],branches:[]},mode='all',page=1,selected=null,active=null,today=day(Date.now());
+let devices=read('units').filter(valid),items=[],sources={cve:"",kev:""},db={models:[],hardware:[],branches:[]},mode='all',page=1,selected=null,today=day(Date.now());
 let matches=new Map(),stamp='';
 const pageSize=15;
 const modal=$('#modal'),body=$('#contents'),results=$('#results');
@@ -41,7 +41,7 @@ function updateMode(){
   if(mode==='mine'){
     $('#units').innerHTML=devices.map((d,n)=>{
       const ends=life(d,db,today),hits=items.filter(i=>['affected','conditional'].includes(matches.get(i.id)[n].status)).length;
-      return `<article class="unit"><div class="flex"><h3>${esc(d.name)}</h3><button class="edit" data-edit="${n}">수정</button><button data-remove="${n}">삭제</button></div><p>${esc(d.model)} · BIG-IP ${esc(d.version)} · ${esc(d.modules.join(' · ')||'모듈 미입력')}</p><div class="flex">${tag('영향 범위·조건 확인 '+hits+'건','conditional')}${ends.filter(e=>e.ended).map(e=>tag(e.label,'end')).join('')}</div><details><summary>지원 종료일</summary>${ends.map(e=>`<p>${e.label}　${esc(e.value)}</p>`).join('')}<p>일반 지원 기준입니다. FIPS와 계약 예외는 별도 확인하세요.</p></details></article>`
+      return `<article class="unit"><div class="flex"><h3>${esc(d.name)}</h3><button class="edit" data-edit="${n}">수정</button><button data-remove="${n}">삭제</button></div><p>${esc(d.model)} · BIG-IP ${esc(d.version)} · ${esc(d.modules.join(' · ')||'모듈 미입력')}</p><div class="flex">${tag('영향 범위·조건 확인 '+hits+'건','conditional')}${tag('미확인 '+number(items.filter(i=>matches.get(i.id)[n].status==='unknown').length)+'건')}${ends.filter(e=>e.ended).map(e=>tag(e.label,'end')).join('')}</div><details><summary>지원 종료일</summary>${ends.map(e=>`<p>${e.label}　${esc(e.value)}</p>`).join('')}<p>일반 지원 기준입니다. FIPS와 계약 예외는 별도 확인하세요.</p></details></article>`
     }).join('')||'<p>먼저 검토할 장비를 추가하세요.</p>';
   }
 }
@@ -67,7 +67,7 @@ function render(){
     const impactTags=mode==='mine'?matches.get(i.id).map((a,n)=>tag(devices[n].name+' · '+a.name,a.status+' flag')).join(''):'';
     const star=bookmarks.has(i.id);
     return `<article class="line" data-id="${i.id}"><div><button class="id" data-open="${i.id}">${i.id}</button><div>${i.kev?tag('CISA KEV','kev flag'):''}${periodMatch(i,'7',today)?tag('신규','blue flag'):periodMatch(i,'u7',today)?tag('수정','blue flag'):''}</div></div>
-    <div>${badge(i)}</div><div><div class="headline">${esc(i.subject)}</div><span class="sub">${esc(i.kind)}${i.links[0]?'　·　'+esc(i.links[0].split('/').pop()):''}</span>${impactTags}</div>
+    <div>${badge(i)}</div><div><div class="headline">${esc(i.subject)} <small>${i.links[0]?esc(i.links[0].split('/').pop()):''}</small></div><span class="sub abstract">${esc(i.note?.summary||i.kind)}</span>${impactTags}</div>
     <time><i>공개 </i>${i.date}</time><time><i>수정 </i>${i.revised}</time><button class="star" aria-pressed="${star}" aria-label="${i.id} 저장" data-star="${i.id}">${star?'★':'☆'}</button></article>`
   }).join(''):`<div class="empty"><h3>${mode==='mine'&&!devices.length?'장비를 등록하면 적용 조건을 비교합니다.':mode==='saved'&&!bookmarks.size?'저장한 공지가 없습니다.':'조건에 맞는 공지가 없습니다.'}</h3><p>${mode==='saved'?'공지의 별표를 눌러 이 브라우저에 저장하세요.':'검색 결과가 없어도 영향이 없다고 단정할 수 없습니다.'}</p>${mode==='mine'&&!devices.length?btn('new','장비 등록','primary'):btn('all','전체 공지 보기')}</div>`;
   const start=Math.max(1,Math.min(last-4,page-2));
@@ -86,7 +86,7 @@ function show(title,html,buttons){
   body.scrollTop=0;$('.toolbar button').focus({preventScroll:true});
 }
 function deviceForm(n=-1){
-  active=n;const d=devices[n]||{name:'',model:'',version:'',modules:[]};
+  const d=devices[n]||{name:'',model:'',version:'',modules:[]};
   const models=unique([d.model,...db.models,'BIG-IP VE','기타 / 미확인']);
   const versions=unique(items.flatMap(i=>i.affected.filter(p=>/^BIG-IP$/i.test(p.product)).flatMap(p=>p.versions.flatMap(v=>[v.version,v.lessThan,...(v.changes||[]).map(c=>c.at)])))).filter(x=>/^\d+(\.\d+){2,3}$/.test(x)).sort((x,y)=>y.localeCompare(x,'en',{numeric:true}));
   show(n<0?'BIG-IP 장비 등록':'장비 정보 수정',`<form id="device" autocomplete="off">
@@ -105,7 +105,7 @@ function deviceForm(n=-1){
     devices[n<0?devices.length:n]=row;
     persist();refreshDevices();
     if(selected){detail(selected);return}
-    modal.close();reset('mine');$('#impact').value='review';render();$('#fleet').scrollIntoView();
+    modal.close();reset('mine');if(items.some(i=>matches.get(i.id).some(a=>['affected','conditional'].includes(a.status))))$('#impact').value='review';render();$('#fleet').scrollIntoView();
   }
 }
 function persist(){save('units',$('#keep').checked?devices:null)}
@@ -129,7 +129,7 @@ function review(i){
 function detail(i){
   selected=i;
   const advisory=i.links.map(l=>link(l,'F5 '+l.split('/').pop())).join('');
-  const workaround=i.workaround&&!/^(?:none|n\/a)\.?$/i.test(i.workaround)?'<p class="literal">'+esc(i.workaround)+'</p>':'<p>이 CVE 기록에서 별도의 완화 조치를 확인하지 못했습니다. F5 원문을 확인하세요.</p>';
+  const workaround=i.workaround&&!/change_me/i.test(i.workaround)&&!/^(?:none|n\/a)\.?$/i.test(i.workaround)?'<p class="literal">'+esc(i.workaround)+'</p>':'<p>이 CVE 기록에서 별도의 완화 조치를 확인하지 못했습니다. F5 원문을 확인하세요.</p>';
   show(i.id,`<div class="flex">${badge(i)}${i.kev?tag('CISA KEV · '+i.kev,'kev'):''}${tag('CVSS v3.1  '+score(i.cvss31))}${tag('CVSS v4.0  '+score(i.cvss40))}</div>
   <h2>${esc(i.subject)}</h2><span class="sub">공개 ${i.date} · 수정 ${i.revised} (KST) · 등록 기관 ${esc(i.cna||'미기재')}</span>
   <p>${esc(summary(i))}</p>${i.kev?'<div class="note">CISA가 실제 악용을 확인한 취약점입니다. 적용 여부와 대응 이력을 우선 확인하세요.</div>':''}
@@ -141,7 +141,7 @@ function detail(i){
   ${i.affected.map(coverage).join('')||'<p>공식 문서에서 적용 버전을 확인하세요.</p>'}
   <div class="note">지원 종료 버전은 F5의 평가에서 제외될 수 있습니다. 공지에 없는 버전은 미확인으로 표시합니다. 장비 설정과 지원 계약에 따라 실제 조치가 달라집니다.</div>
   <details><summary>등록 기관의 설명 원문</summary><p class="literal">${esc(i.description.replace(/\n{3,}/g,'\n\n'))}</p></details>
-  <h3>공식 자료</h3><div class="flex">${advisory}${link(cvref(i),'CVE 기록')}${i.kev?link('https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext='+i.id,'CISA KEV'):''}</div>`,
+  <h3>공식 자료</h3><div class="flex">${advisory}${i.note?.reviewSource?link(i.note.reviewSource,'대조할 릴리스 노트'):''}${link(cvref(i),'CVE 기록')}${i.kev?link('https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext='+i.id,'CISA KEV'):''}</div>`,
   btn('save',bookmarks.has(i.id)?'★ 저장 해제':'☆ 저장')+btn('copyurl','링크 복사')+btn('print','인쇄 / PDF')+btn('draft','고객 메일 초안','primary'));
 }
 function mail(){
@@ -151,8 +151,8 @@ function about(){
   show('수집·판정 기준',`<h2>공개 공지를 바탕으로 한 1차 검토</h2>
   <p>CVE List에서 F5가 등록했거나 제조사가 F5로 명시된 공개 기록을 수집합니다. CISA KEV는 실제 악용이 알려진 취약점 목록입니다. 미등재 항목도 검토가 필요합니다.</p>
   <p>매시간 23분에 확인하도록 예약했습니다. GitHub 실행이 늦어질 수 있으며 수집 실패 시 마지막 정상 배포본을 유지합니다. 화면 날짜는 사이트 변경 시점입니다. MyF5에서만 제공하는 비공개 정보와 CVE가 없는 권고는 포함되지 않습니다.</p>
-  <h3>점수와 날짜</h3><p>등록 기관의 CVSS v3.1과 v4.0 중 높은 기본 점수로 분류합니다. 둘 다 없으면 미평가입니다. 최근 수정은 CVE 레코드의 최종 수정일을 기준으로 하며 메타데이터 변경도 포함됩니다. 최근 기간은 오늘을 포함한 한국 날짜입니다.</p>
-  <h3>장비별 판정</h3><p>BIG-IP TMOS만 비교합니다. 설치 버전이 공지의 영향 범위 안에 있어도 모듈·설정 확인이 필요하면 조건 확인으로 표시합니다. 영향 없음은 공개 기록에 명시된 버전과 빌드에 한합니다. 버전 미기재, 모호한 범위, 확인되지 않은 핫픽스는 미확인입니다.</p>
+  <h3>점수와 날짜</h3><p>등록 기관의 CVSS v3.1과 v4.0 중 높은 기본 점수로 분류합니다. 두 항목 모두 기재되지 않은 공지는 점수 미기재로 표시합니다. 다른 CVSS 기준의 점수가 있을 수 있습니다. 최근 수정은 CVE 레코드의 최종 수정일을 기준으로 하며 메타데이터 변경도 포함됩니다. 최근 기간은 오늘을 포함한 한국 날짜입니다.</p>
+  <h3>장비별 판정</h3><p>BIG-IP TMOS만 비교합니다. 설치 버전이 공지의 영향 범위 안에 있어도 모듈·설정 확인이 필요하면 조건 확인으로 표시합니다. ‘영향 없음 명시’는 공개 기록에 명시된 버전과 빌드에 한합니다. ‘수정 버전 일치’는 공식 릴리스 노트에서 확인한 정식 버전과 정확히 일치할 때만 표시합니다. 이후 버전에 대한 판정은 유추하지 않습니다. 버전 미기재, 모호한 범위, 확인되지 않은 핫픽스는 미확인입니다.</p>
   <p>장비와 소프트웨어의 지원 종료는 별도로 표시합니다. 일반 지원 일정만 반영하며 FIPS 예외와 개별 지원 계약, 하드웨어별 설치 호환성은 확인이 필요합니다.</p>
   <h3>정보 보호</h3><p>장비는 기본적으로 새로고침 시 지워집니다. 기기 저장을 선택하면 같은 브라우저의 이 사이트 주소 영역에 남습니다. 공용 PC에서는 저장을 피하세요. 검색어와 장비 정보는 주소나 공유 링크에 포함하지 않습니다.</p>
   <h3>반영 자료</h3><div class="flex">${link('https://github.com/CVEProject/cvelistV5/tree/'+sources.cve,'CVE List '+sources.cve.slice(0,8))}${link('https://github.com/cisagov/kev-data','KEV '+sources.kev)}${link('https://raonl.github.io/f5-lifecycle-pages/','Lifecycle Tracker')}</div>`,btn('cancel','닫기','primary'));
@@ -175,6 +175,7 @@ function gotoList(){ $('#list').scrollIntoView({block:'start'}); }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'),row=e.target.closest('[data-id]');
   if(!b&&!row)return;
+  if(!items.length)return;
   const a=b?.dataset||{};
   if(a.star)return saveStar(a.star);
   if(row){history.pushState(null,'','#'+row.dataset.id);goToHash();return}

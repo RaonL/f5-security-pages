@@ -38,9 +38,9 @@
 <section id="list" tabindex="-1"><div class="title"><h2><span id="viewName">전체 보안 공지</span> <span id="count"></span></h2><button id="clear">필터 초기화 ↺</button></div>
 <div class="filters">
 <select id="prod" aria-label="제품군"><option value="">전체 제품</option></select>
-<select id="severity" aria-label="심각도"><option value="">전체 심각도</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>None</option><option>미평가</option></select>
+<select id="severity" aria-label="심각도"><option value="">전체 심각도</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>None</option><option value="미평가">점수 미기재</option></select>
 <select id="period" aria-label="기간"><option value="">전체 기간</option><option value="7">최근 7일 공개</option><option value="30">최근 30일 공개</option><option value="u7">최근 7일 수정</option><option value="u30">최근 30일 수정</option></select>
-<select id="impact" aria-label="장비 판정" hidden><option value="">모든 판정</option><option value="review">영향 범위·조건 확인</option><option value="affected">영향 범위</option><option value="conditional">조건 확인</option><option value="fixed">영향 없음 명시</option><option value="unknown">미확인</option></select>
+<select id="impact" aria-label="장비 판정" hidden><option value="">모든 판정</option><option value="review">영향 범위·조건 확인</option><option value="affected">영향 범위</option><option value="conditional">조건 확인</option><option value="fixed">영향 없음·수정 버전</option><option value="unknown">미확인</option></select>
 <label class="kevOnly"><input type="checkbox" id="kev"> CISA KEV</label>
 <select id="order" aria-label="정렬"><option value="published">최신 공개순</option><option value="updated">최근 수정순</option><option value="score">점수 높은 순</option></select></div>
 <div id="results" aria-live="polite"></div><div id="pagination" aria-label="페이지 선택"></div></section>

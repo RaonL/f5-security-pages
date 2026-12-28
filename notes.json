@@ -19,7 +19,12 @@
     "action": "인가 서버 프로파일 없이 OAuth 클라이언트나 리소스 서버로만 사용하면 이 취약점의 대상에서 제외됩니다. 패치 전 완화용 iRule은 F5 지원팀에 요청하세요.",
     "updated": "2026-09-23T03:55:44.614Z",
     "fixes": "BIG-IP 21.1.0.3 · 17.5.1.10 · 17.1.3.6",
-    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-21-1-0-4.html"
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-21-1-0-4.html",
+    "fixedTMOS": [
+      "21.1.0.3",
+      "17.5.1.10",
+      "17.1.3.6"
+    ]
   },
   "CVE-2026-41225": {
     "summary": "iControl REST에서 Manager 이상의 권한으로 인증한 사용자가 설정 객체를 통해 임의 명령을 실행할 수 있습니다.",
@@ -31,7 +36,14 @@
     "action": "접근 정책을 연결한 가상 서버를 파악하고 현재 계열의 수정 버전을 확인하세요. 지원이 끝난 계열은 유지보수 가능한 버전으로 전환을 검토하세요.",
     "updated": "2026-03-31T16:04:27.360Z",
     "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
-    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html"
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
   },
   "CVE-2025-53868": {
     "summary": "BIG-IP Appliance 모드에서 SCP·SFTP 접근 권한을 가진 고권한 사용자가 시스템의 제한을 우회할 수 있습니다.",
@@ -66,7 +78,14 @@
     "action": "관리 API 접근 범위를 제한하고 사용 중인 계열의 수정 내역을 확인하세요. F5는 12.1과 11.6 계열 전체를 영향 대상으로 설명합니다.",
     "updated": "2025-10-21T23:15:40.370Z",
     "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
-    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html"
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
   },
   "CVE-2021-23017": {
     "summary": "NGINX의 DNS 응답 처리 중 메모리 손상이 발생해 워커 프로세스가 종료될 수 있습니다.",
@@ -109,5 +128,2314 @@
     "updated": "2024-09-16T17:23:25.794Z",
     "fixes": "BIG-IP 11.6.2 릴리스 노트에서 수정 사항을 확인할 수 있습니다.",
     "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-11-6-2.html"
+  },
+  "CVE-2026-144316": {
+    "summary": "NGINX Gateway Fabric에서 배포 변경 권한이 네임스페이스 경계를 넘어 다른 워크로드와 Secret에 영향을 줄 수 있습니다.",
+    "action": "Gateway·NginxProxy 변경 권한과 감시 네임스페이스를 제한하세요. 리소스를 삭제한 뒤에도 남은 워크로드가 있는지 확인하세요.",
+    "updated": "2026-12-10T04:57:06.008Z"
+  },
+  "CVE-2026-141138": {
+    "summary": "NGINX에서 MP4 스트리밍 모듈로 파일을 제공할 때 워커 메모리가 손상될 수 있습니다.",
+    "action": "mp4 지시어 사용 여부를 확인하고 미디어 게시 권한을 신뢰할 수 있는 사용자로 제한하세요. 모듈을 끄면 서버의 MP4 구간 재생 기능이 중단됩니다.",
+    "updated": "2026-12-09T18:02:55.728Z"
+  },
+  "CVE-2026-141135": {
+    "summary": "NGINX에서 HTTP/3 over QUIC와 OCSP 검사를 함께 사용하면 연결 자원이 부족할 때 워커가 재시작될 수 있습니다.",
+    "action": "HTTP/3 리스너의 ssl_stapling과 ssl_ocsp 설정을 확인하세요. 임시 중단 시 인증서 상태 검증에 미치는 영향을 먼저 검토하세요.",
+    "updated": "2026-12-09T18:03:09.140Z"
+  },
+  "CVE-2026-141133": {
+    "summary": "NGINX의 root 또는 alias 경로를 변수로 구성하고 문서 경로를 응답에 노출하면 워커 메모리 일부가 유출될 수 있습니다.",
+    "action": "널 문자가 포함될 수 있는 변수를 root·alias에 사용하지 말고 문서 경로가 응답에 포함되는지 확인하세요.",
+    "updated": "2026-12-09T18:03:22.000Z"
+  },
+  "CVE-2026-141132": {
+    "summary": "NGINX에서 밑줄이 포함된 헤더를 허용하고 FastCGI·uWSGI·SCGI로 요청을 전달하면 워커가 재시작될 수 있습니다.",
+    "action": "해당 백엔드를 사용하는 서비스에서 underscores_in_headers를 켰는지 확인하고 애플리케이션 호환성을 점검한 뒤 비활성화하세요.",
+    "updated": "2026-12-09T18:03:35.384Z"
+  },
+  "CVE-2026-141128": {
+    "summary": "TLS를 사용하는 NGINX에서 데이터 전송이 지연된 채 요청이 끝나면 워커가 재시작될 수 있습니다.",
+    "action": "TLS를 종료하는 NGINX 리스너와 설치 버전을 확인하세요. 공지에 별도 완화책이 없어 수정 릴리스 적용을 검토하세요.",
+    "updated": "2026-12-09T18:03:48.841Z"
+  },
+  "CVE-2026-137663": {
+    "summary": "NGINX가 요청 본문을 폐기하는 동안 하위 요청을 생성하면 워커가 재시작될 수 있습니다.",
+    "action": "SSI·mirror·auth_request·addition 등 하위 요청을 생성하는 설정을 확인하고 설치 버전을 공식 공지와 대조하세요.",
+    "updated": "2026-12-09T18:04:01.732Z"
+  },
+  "CVE-2026-137447": {
+    "summary": "NGINX Gateway Fabric에서 인증 필터의 자격 증명이 해당 필터를 사용하지 않는 Gateway의 Pod에도 복사될 수 있습니다.",
+    "action": "AuthenticationFilter와 참조 Secret 생성 권한을 제한하세요. 공유 클러스터는 패치 후 해당 인증 정보를 교체하세요.",
+    "updated": "2026-12-09T18:04:14.636Z"
+  },
+  "CVE-2026-136269": {
+    "summary": "NGINX Gateway Fabric의 공유 Gateway에서 한 테넌트의 정규식 경로가 다른 테넌트의 라우팅이나 인증에 영향을 줄 수 있습니다.",
+    "action": "HTTPRoute 변경 권한과 allowedRoutes 범위를 제한하고 정규식 경로를 배포 전에 검증하세요.",
+    "updated": "2026-12-09T18:04:27.473Z"
+  },
+  "CVE-2026-133570": {
+    "summary": "NGINX Gateway Fabric의 요청 미러링 설정을 통해 공유 Gateway의 프록시 구성이 바뀌고 다른 테넌트의 TLS 키가 노출될 수 있습니다.",
+    "action": "HTTPRoute 쓰기 권한과 연결 가능한 네임스페이스를 제한하세요. 상호 신뢰하지 않는 테넌트는 Gateway와 데이터 플레인을 분리하세요.",
+    "updated": "2026-12-10T04:57:15.195Z"
+  },
+  "CVE-2026-129557": {
+    "summary": "NGINX Gateway Fabric에서 다른 네임스페이스의 Gateway 설정과 TLS 개인 키가 노출되거나 설정이 변경될 수 있습니다.",
+    "action": "NetworkPolicy로 에이전트 gRPC 접근을 Gateway 운영 범위로 제한하고 메트릭 포트와 Secret 읽기 권한도 점검하세요.",
+    "updated": "2026-12-10T04:57:02.956Z"
+  },
+  "CVE-2026-132779": {
+    "summary": "NGINX에서 TLS 1.3 초기 데이터 전송을 허용하면 워커가 CPU 코어 하나를 계속 점유해 성능이 저하될 수 있습니다.",
+    "action": "ssl_early_data 설정을 확인하고 임시 완화가 필요하면 초기 데이터 전송을 비활성화하세요.",
+    "updated": "2026-12-03T00:15:34.379Z"
+  },
+  "CVE-2026-126822": {
+    "summary": "BIG-IP APM이 SAML 서비스 제공자 역할을 하는 가상 서버에서 TMM이 재시작되어 트래픽 처리가 중단될 수 있습니다.",
+    "action": "SAML SP가 불필요하면 접근 정책에서 SAML Auth 에이전트를 제거하세요. 필요한 경우에는 신뢰하는 클라이언트망으로 접근을 제한하세요.",
+    "updated": "2026-11-18T22:56:18.575Z"
+  },
+  "CVE-2026-121812": {
+    "summary": "BIG-IP APM·SSL Orchestrator 환경에서 접근 프로파일과 요청별 정책을 함께 사용하고 정책 추적을 켜면 TMM이 종료될 수 있습니다.",
+    "action": "가상 서버의 APM 설정과 tmm.access.policytrace 값을 함께 확인하세요. 이 추적 기능은 기본적으로 꺼져 있습니다.",
+    "updated": "2026-11-18T22:56:17.881Z"
+  },
+  "CVE-2026-125283": {
+    "summary": "NGINX에서 try_files와 alias가 map 변수를 사용하는 경우 정규식 캡처 조합에 따라 워커가 종료될 수 있습니다.",
+    "action": "이름 있는 캡처를 사용하고 다른 정규식이나 다른 용도에 같은 캡처 변수를 재사용하지 마세요.",
+    "updated": "2026-12-03T00:02:37.892Z"
+  },
+  "CVE-2026-120967": {
+    "summary": "NGINX stream에서 하나의 리스너를 공유하는 가상 서버 간에 클라이언트 인증서 검증 설정이 다르면 검증이 우회될 수 있습니다.",
+    "action": "공유 리스너의 기본 서버에도 클라이언트 인증서 검증을 켜거나 검증이 필요한 서버에 전용 주소와 포트를 할당하세요.",
+    "updated": "2026-11-18T16:48:16.533Z"
+  },
+  "CVE-2026-116953": {
+    "summary": "BIG-IP와 BIG-IP Next for Kubernetes에서 메시지 라우팅 iRule 처리 중 TMM이 종료되거나 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "가상 서버의 클라이언트 트래픽 처리 규칙에서 GENERICMESSAGE::route 사용 여부를 확인하고 제품별 수정 내역을 대조하세요.",
+    "updated": "2026-11-19T04:56:20.650Z"
+  },
+  "CVE-2026-120292": {
+    "summary": "BIG-IP와 BIG-IP Next for Kubernetes에서 HTTP 프로파일과 메시지 라우팅 iRule을 함께 쓰면 서비스 중단과 원격 코드 실행 위험이 있습니다.",
+    "action": "동일한 가상 서버에 HTTP 프로파일과 MR::message route를 사용하는 iRule이 연결됐는지 확인하세요.",
+    "updated": "2026-11-19T04:56:15.963Z"
+  },
+  "CVE-2026-120285": {
+    "summary": "BIG-IP 계열에서 HTTP 프로파일과 가입자 주소 처리 iRule을 함께 사용하면 TMM이 종료되거나 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "가상 서버의 HTTP 프로파일과 PSC::ip_address 사용 여부를 대조하세요. BIG-IP와 Next 제품의 대상 버전은 각각 확인하세요.",
+    "updated": "2026-11-19T04:56:12.438Z"
+  },
+  "CVE-2026-125272": {
+    "summary": "BIG-IP APM 요청별 정책에서 양식 기반 로그인 화면을 제공하면 TMM이 재시작되어 서비스가 중단될 수 있습니다.",
+    "action": "APM 라이선스와 활성화 상태를 확인하고 가상 서버에 연결한 요청별 정책에서 양식 기반 Logon Page 사용 여부를 확인하세요.",
+    "updated": "2026-11-18T16:49:17.900Z"
+  },
+  "CVE-2026-126336": {
+    "summary": "BIG-IP APM이 SAML 서비스 제공자로 동작하면서 암호화된 인증 정보를 처리할 때 TMM이 종료될 수 있습니다.",
+    "action": "SAML SP 에이전트에서 암호화된 Assertion을 쓰는지 확인하세요. 서비스 중단에 대비해 이중화 상태를 점검하고 패치 계획을 세우세요.",
+    "updated": "2026-11-18T16:49:32.373Z"
+  },
+  "CVE-2026-120993": {
+    "summary": "NGINX stream에서 인증서 동적 로딩과 PROXY protocol v2를 함께 사용하면 TLS 세션 재개 중 워커가 종료될 수 있습니다.",
+    "action": "BoringSSL·AWS-LC 빌드는 적용 대상에서 제외됩니다. 다른 빌드는 백엔드 호환성을 확인한 뒤 v2 사용 또는 세션 재개 중단을 검토하세요.",
+    "updated": "2026-11-18T22:56:16.483Z"
+  },
+  "CVE-2026-121810": {
+    "summary": "NGINX의 HTTP/3 처리 중 메모리 오류로 워커가 재시작될 수 있고 일부 환경에서는 코드 실행 위험도 있습니다.",
+    "action": "HTTP/3를 사용하는 리스너와 설치 버전을 확인하세요. 별도 완화책이 명시되지 않아 수정 릴리스 적용을 검토하세요.",
+    "updated": "2026-11-20T11:19:22.935Z"
+  },
+  "CVE-2026-123007": {
+    "summary": "NGINX에서 HTTP/2 흐름 제어를 처리하는 과정에 메모리 오류가 발생하면 워커가 중단되거나 일부 환경에서 코드 실행으로 이어질 수 있습니다.",
+    "action": "HTTP/2를 사용하는 서비스와 실제 설치 버전을 확인하고 제품별 수정 내역을 대조하세요.",
+    "updated": "2026-11-20T11:19:24.201Z"
+  },
+  "CVE-2026-113425": {
+    "summary": "NGINX를 메일 프록시로 구성한 경우 워커 메모리 손상으로 서비스가 중단되거나 일부 환경에서 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "메일 프록시 리스너의 접근 범위를 확인하고 패치 전에는 신뢰할 수 있는 네트워크로 접근을 제한하세요.",
+    "updated": "2026-11-20T11:19:21.714Z"
+  },
+  "CVE-2026-123634": {
+    "summary": "NGINX 프록시에서 변수로 지정한 서버 이름을 SSI 또는 mirror 하위 요청이 다시 조회하면 워커 메모리가 손상될 수 있습니다.",
+    "action": "프록시 대상 이름에 변수를 쓰는지 확인하고 동일한 이름을 조회하는 SSI·mirror 하위 요청과 함께 사용하지 않도록 검토하세요.",
+    "updated": "2026-11-20T11:19:27.013Z"
+  },
+  "CVE-2026-118899": {
+    "summary": "NGINX가 TLS 1.3으로 HTTP 요청 본문을 읽을 때 워커가 응답을 멈춰 기존 연결과 새 연결을 모두 처리하지 못할 수 있습니다.",
+    "action": "HTTP 블록의 SSL 리스너에서 TLS 1.3을 사용하는지 확인하고 설치 버전을 수정 내역과 대조하세요.",
+    "updated": "2026-11-18T16:50:46.713Z"
+  },
+  "CVE-2026-123640": {
+    "summary": "NGINX stream에서 TLS 정보를 미리 읽어 전달 대상을 정할 때 잘못된 가상 서버가 선택될 수 있습니다.",
+    "action": "ssl_preread 기반 분기 여부를 확인하세요. 임시 완화가 필요하면 NGINX에서 직접 TLS를 종료하는 구성을 검토하세요.",
+    "updated": "2026-11-18T16:51:01.723Z"
+  },
+  "CVE-2026-123633": {
+    "summary": "NGINX가 HTTP/2 요청을 백엔드로 전달할 때 워커의 연결 여유가 부족하면 메모리 오류로 서비스가 중단되거나 코드 실행 위험이 생길 수 있습니다.",
+    "action": "클라이언트 HTTP/2와 백엔드 프록시를 함께 쓰는지 확인하고 worker_connections 사용량과 설치 버전을 점검하세요.",
+    "updated": "2026-12-08T12:59:58.174Z"
+  },
+  "CVE-2026-123637": {
+    "summary": "BIG-IP APM의 요청별 정책에서 단말 정보 수집과 보안 검사를 함께 수행하면 TMM이 종료되거나 원격 코드 실행이 발생할 수 있습니다.",
+    "action": "가상 서버에 연결된 요청별 정책에 Client Information과 Endpoint Security 에이전트가 모두 포함돼 있는지 확인하세요.",
+    "updated": "2026-11-19T04:55:52.027Z"
+  },
+  "CVE-2026-120722": {
+    "summary": "BIG-IP와 BIG-IP Next 계열에서 DNS 관련 iRule이 클라이언트 트래픽을 처리할 때 TMM 종료와 원격 코드 실행 위험이 있습니다.",
+    "action": "가상 서버에 연결한 iRule에서 DNS::scrape 사용 여부를 확인하고 BIG-IP·Next for Kubernetes·Next CNF의 대상 버전을 각각 대조하세요.",
+    "updated": "2026-11-19T04:55:48.415Z"
+  },
+  "CVE-2026-125274": {
+    "summary": "BIG-IP와 BIG-IQ에서 Guest 이상의 iControl SOAP 사용자가 허용 범위를 넘어 관리 작업을 수행하거나 서비스를 중단시킬 수 있습니다.",
+    "action": "사용자별 SOAP 접근 권한을 확인하세요. 패치 전에는 신뢰할 수 있는 사용자와 관리망으로 접근을 제한하세요.",
+    "updated": "2026-11-19T04:55:43.665Z"
+  },
+  "CVE-2026-120718": {
+    "summary": "BIG-IP와 BIG-IQ의 iControl REST 토큰이 예상한 시점에 만료되지 않아 관리 권한이 계속 유효할 수 있습니다.",
+    "action": "자동화 스크립트가 작업 종료 시 발급한 토큰을 직접 삭제하도록 점검하고 더 이상 필요 없는 토큰을 정리하세요.",
+    "updated": "2026-11-18T16:52:21.739Z"
+  },
+  "CVE-2026-104939": {
+    "summary": "NGINX Ingress Controller의 externalAuth 정책에서 OAuth 인증 응답을 처리하는 과정에 인증이 끝나기 전 보호 경로 접근이 허용될 수 있습니다.",
+    "action": "외부 인증 정책과 OAuth 제공자를 연결한 Ingress를 확인하고 현재 컨트롤러 버전의 수정 내역을 확인하세요.",
+    "updated": "2026-10-15T16:43:46.190Z"
+  },
+  "CVE-2026-101019": {
+    "summary": "NGINX JavaScript에서 XML 서명 검증이 성공해도 일부 속성이 누락되거나 잘려 SAML 만료 시점과 대상 검증이 우회될 수 있습니다.",
+    "action": "서명된 XML을 처리하기 전에 DTD가 포함된 문서를 거부하고 보안에 필요한 속성이 없으면 검증에 실패하도록 설정하세요.",
+    "updated": "2026-10-15T16:43:46.354Z"
+  },
+  "CVE-2026-101025": {
+    "summary": "NGINX JavaScript 내장 엔진에서 XML 파싱 오류가 반복되면 워커의 메모리 사용량이 계속 늘어날 수 있습니다.",
+    "action": "영향을 받지 않는 QuickJS 엔진으로 전환을 검토하세요. 전환이 어렵다면 신뢰할 수 없는 XML을 내장 엔진에 직접 전달하지 마세요.",
+    "updated": "2026-10-15T16:43:46.495Z"
+  },
+  "CVE-2026-95101": {
+    "summary": "NGINX에서 HTTP/3와 프록시 요청 버퍼링을 함께 사용하면 백엔드로 전달되는 요청에 의도하지 않은 데이터가 포함될 수 있습니다.",
+    "action": "HTTP/3 리스너의 proxy_request_buffering 설정을 확인하고 백엔드 영향을 검토한 뒤 요청 버퍼링 비활성화를 고려하세요.",
+    "updated": "2026-10-15T16:43:46.630Z"
+  },
+  "CVE-2026-94197": {
+    "summary": "NGINX Ingress Controller의 외부 인증 서버가 클라이언트의 전달 헤더를 신뢰하면 보호된 경로의 인증과 권한 검사가 우회될 수 있습니다.",
+    "action": "외부 인증 서버가 클라이언트가 보낸 경로·메서드 헤더를 무시하거나 세션 토큰만 검증하도록 설정을 점검하세요.",
+    "updated": "2026-10-15T16:43:46.770Z"
+  },
+  "CVE-2026-96615": {
+    "summary": "NGINX Gateway Fabric에서 서비스 계정 접근 권한을 가진 사용자가 다른 네임스페이스에 배치된 Gateway의 TLS 개인 키를 읽을 수 있습니다.",
+    "action": "Gateway CRD와 NGINX Agent의 인증된 gRPC 연결을 함께 사용하는지 확인하고 서비스 계정 접근 권한과 패치 상태를 점검하세요.",
+    "updated": "2026-10-15T16:43:46.898Z"
+  },
+  "CVE-2026-91184": {
+    "summary": "NGINX Gateway Fabric에서 공유 Gateway의 인증 필터 설정이 다른 테넌트의 라우팅과 기밀 정보에 영향을 줄 수 있습니다.",
+    "action": "AuthenticationFilter와 Secret의 쓰기 권한은 신뢰할 수 있는 관리자에게만 부여하세요. 공유 Gateway의 HTTPRoute와 GRPCRoute 연결 상태를 확인하세요.",
+    "updated": "2026-10-15T10:31:15.425Z"
+  },
+  "CVE-2026-97205": {
+    "summary": "NGINX에서 비동기 파일 입출력과 SSI의 가상 경로 참조를 함께 사용하면 워커 메모리 손상이나 서비스 중단이 발생할 수 있습니다.",
+    "action": "aio 설정과 SSI 페이지의 include virtual 사용 여부를 확인하고 비동기 파일 입출력 또는 SSI 페이지 제공을 중단하는 방안을 검토하세요.",
+    "updated": "2026-10-15T10:31:15.547Z"
+  },
+  "CVE-2026-93479": {
+    "summary": "NGINX에서 map 정규식의 캡처 변수를 문서 경로나 로그에 사용하는 순서에 따라 서비스 중단이나 코드 실행 위험이 있습니다.",
+    "action": "정규식에 이름 있는 캡처를 사용하고 캡처 변수를 해당 정규식이 있는 블록 안에서만 사용하세요.",
+    "updated": "2026-11-24T18:26:14.903Z"
+  },
+  "CVE-2026-97629": {
+    "summary": "NGINX Plus와 Open Source에서 공유 SSL 세션 캐시를 사용하고 세션 티켓 키를 자동 교체하면 클라이언트 인증서 검증이 우회될 수 있습니다.",
+    "action": "세션 티켓을 꺼 둔 구성은 영향이 없습니다. 티켓을 사용한다면 F5가 제시한 공유 캐시 해제 또는 키 파일 지정 방안을 검토하세요.",
+    "updated": "2026-10-29T16:59:42.330Z"
+  },
+  "CVE-2026-15176": {
+    "summary": "NGINX에서 alias와 rewrite를 함께 쓰고 요청 파일 경로를 참조하면 워커가 재시작될 수 있습니다. 일부 환경에서는 코드 실행도 가능합니다.",
+    "action": "location 설정과 접근 로그 형식에서 $request_filename 참조를 확인하세요. F5는 alias 또는 해당 변수 사용을 피하도록 안내합니다.",
+    "updated": "2026-10-15T10:31:15.809Z"
+  },
+  "CVE-2026-90439": {
+    "summary": "OpenSSL 3.5.0 이하와 HTTP/3를 함께 사용하는 일부 NGINX 구성에서 TLS 연결 중 워커가 재시작되거나 데이터 일부가 손상될 수 있습니다.",
+    "action": "OpenSSL 버전과 서버 블록별 QUIC 설정을 확인하세요. F5는 HTTP/3를 끄거나 모든 서버 블록에서 일관되게 켜는 방법을 제시합니다.",
+    "updated": "2026-09-16T15:09:43.403Z"
+  },
+  "CVE-2026-78222": {
+    "summary": "NGINX JavaScript에서 외부 서버 응답의 상태 문구를 읽는 과정에 워커가 중단될 수 있습니다. 응답을 외부에서 조작할 수 있는 환경이 해당됩니다.",
+    "action": "ngx.fetch() 대상을 신뢰할 수 있는 서버로 제한하고 외부에서 조작 가능한 응답의 statusText를 읽지 마세요. HTTPS 인증서 검증은 전송 중 변조 위험을 줄입니다.",
+    "updated": "2026-09-02T17:59:40.463Z"
+  },
+  "CVE-2026-78689": {
+    "summary": "NGINX JavaScript가 외부 XML의 네임스페이스 정보를 처리할 때 워커 중단이나 메모리 증가가 발생할 수 있습니다. F5의 NGINX SAML 참조 구현도 영향을 받습니다.",
+    "action": "njs와 QuickJS 모두 점검하세요. SAML 서명 검증 등에서 외부 입력을 XML 정규화 함수에 전달하는지 확인하고 F5 공지의 수정 사항을 검토하세요.",
+    "updated": "2026-09-03T03:56:39.199Z"
+  },
+  "CVE-2026-77180": {
+    "summary": "NGINX Ingress Controller에서 Ingress 주석을 수정할 수 있는 사용자가 임의의 설정을 반영해 파일을 변경하거나 서비스를 중단시킬 수 있습니다.",
+    "action": "Ingress와 관련 사용자 정의 리소스의 생성·수정 권한을 신뢰하는 관리자에게만 부여하세요. 승인 정책으로 입력값을 검증하세요.",
+    "updated": "2026-09-03T03:56:37.740Z"
+  },
+  "CVE-2026-66362": {
+    "summary": "NGINX Plus를 사용하는 Gateway Fabric에서 인증 필터와 연결된 Secret의 값이 검증 없이 NGINX 설정에 반영될 수 있습니다. 관리 영역에 영향을 줍니다.",
+    "action": "AuthenticationFilter와 참조하는 Secret의 생성·수정 권한을 확인하세요. 해당 권한은 신뢰하는 클러스터 관리자로 제한하세요.",
+    "updated": "2026-09-03T03:56:36.276Z"
+  },
+  "CVE-2026-18329": {
+    "summary": "NGINX JavaScript가 요청 본문을 비동기로 검사하다가 예외가 발생하면 접근을 거부해야 할 요청이 통과할 수 있습니다. njs와 QuickJS가 모두 해당됩니다.",
+    "action": "js_access 예외 처리 시 기본으로 접근을 거부하도록 설정하세요. 인증 응답 해석에 실패한 경우에도 요청이 차단되는지 확인하세요.",
+    "updated": "2026-09-02T17:56:59.397Z"
+  },
+  "CVE-2026-66842": {
+    "summary": "BIG-IP 관리 화면에 접근할 수 있는 인증 사용자가 기존 역할과 관계없이 관리자 계정을 만들 수 있습니다. F5 영향 목록에는 BIG-IQ도 포함됩니다.",
+    "action": "관리 인터페이스 접근 범위와 최근 관리자 계정 생성 내역을 점검하고 BIG-IP와 BIG-IQ의 영향 버전을 각각 확인하세요.",
+    "updated": "2026-09-03T03:56:29.619Z",
+    "fixes": "BIG-IP 21.1.0.1 · 17.5.1.8 · 17.1.3.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-21-1-0-4.html",
+    "fixedTMOS": [
+      "21.1.0.1",
+      "17.5.1.8",
+      "17.1.3.4"
+    ]
+  },
+  "CVE-2026-63020": {
+    "summary": "BIG-IP 관리 화면에 로그인한 사용자가 외부 링크를 열면 현재 관리 세션에 위조된 오류 메시지가 표시될 수 있습니다.",
+    "action": "장비 관리와 일반 웹 탐색에 서로 다른 브라우저를 사용하세요. 관리 작업을 마치면 로그아웃하고 관리용 브라우저 창을 모두 닫으세요.",
+    "updated": "2026-09-02T17:55:45.119Z",
+    "fixes": "BIG-IP 21.1.0.1 · 21.0.0.3 · 17.5.1.8 · 17.1.3.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-21-1-0-4.html",
+    "fixedTMOS": [
+      "21.1.0.1",
+      "21.0.0.3",
+      "17.5.1.8",
+      "17.1.3.4"
+    ]
+  },
+  "CVE-2026-60005": {
+    "summary": "NGINX의 분할 캐시 처리 중 초기화되지 않은 메모리에 접근해 일부 정보가 노출되거나 워커가 재시작될 수 있습니다.",
+    "action": "slice와 이름 없는 정규식 캡처를 함께 사용하는 구간과 캐시를 백그라운드에서 갱신하는 구간을 점검하세요.",
+    "updated": "2026-07-15T15:41:06.279Z"
+  },
+  "CVE-2026-60065": {
+    "summary": "NGINX Plus에서 MQTT 필터를 사용하는 경우 특정 트래픽 처리 중 워커가 재시작될 수 있습니다.",
+    "action": "MQTT 서비스에 ngx_stream_mqtt_filter_module을 사용하는지 확인하고 워커 재시작 이력과 영향 버전을 대조하세요.",
+    "updated": "2026-07-15T15:39:17.208Z"
+  },
+  "CVE-2026-56434": {
+    "summary": "NGINX에서 SSI를 적용하고 프록시 응답 버퍼링을 끈 상태로 상위 서버 응답이 변조되면 메모리 일부가 변경되거나 워커가 재시작될 수 있습니다.",
+    "action": "SSI와 proxy_pass를 함께 쓰는 구간의 버퍼링 설정을 확인하고 상위 서버 응답의 무결성을 보호하는지 점검하세요.",
+    "updated": "2026-07-15T18:10:54.402Z"
+  },
+  "CVE-2026-42533": {
+    "summary": "NGINX에서 정규식 기반 map이나 일부 캐시 불가 변수를 처리할 때 워커가 재시작될 수 있습니다. 환경에 따라 코드 실행 가능성도 있습니다.",
+    "action": "map 결과와 정규식 캡처 변수를 함께 참조하는 설정, 캐시할 수 없는 변수를 쓰는 표현식을 확인하고 영향 버전을 대조하세요.",
+    "updated": "2026-11-03T22:13:24.275Z"
+  },
+  "CVE-2026-60062": {
+    "summary": "NGINX Agent에서 낮은 권한의 인증 사용자도 config_dirs에 지정한 경로 밖의 파일 일부를 읽거나 쓸 수 있습니다.",
+    "action": "Agent의 허용 디렉터리와 접근 권한을 검토하세요. NGINX Instance Manager에서 배포한 config_dirs 설정도 포함하세요.",
+    "updated": "2026-07-15T15:37:18.438Z"
+  },
+  "CVE-2026-52865": {
+    "summary": "NGINX Ingress Controller가 특정 Ingress나 TransportServer 리소스를 처리할 때 관리 프로세스가 종료될 수 있습니다. 해당 리소스가 남아 있으면 재시작이 반복됩니다.",
+    "action": "두 리소스의 생성·수정 권한을 점검하세요. 재시작이 반복되면 직전 리소스 변경 내역과 컨트롤러 로그를 대조하세요.",
+    "updated": "2026-07-15T15:36:57.172Z"
+  },
+  "CVE-2026-55723": {
+    "summary": "NGINX Ingress Controller에서 사용자 정의 리소스나 Ingress 주석에 쓰기 권한이 있는 사용자가 임의의 설정을 반영해 파일이나 서비스에 영향을 줄 수 있습니다.",
+    "action": "Kubernetes에서 해당 리소스와 주석을 변경할 수 있는 계정 및 역할을 점검하고 불필요한 쓰기 권한을 회수하세요.",
+    "updated": "2026-07-16T03:55:31.898Z"
+  },
+  "CVE-2026-59762": {
+    "summary": "HTTP/2 프로파일을 적용한 BIG-IP 가상 서버에서 메모리 사용량이 증가해 성능이 저하되고 TMM이 재시작될 수 있습니다.",
+    "action": "HTTP/2를 사용하는 가상 서버의 TMM 메모리 추이와 재시작 이력을 확인하세요. BIG-IP Next 계열도 제품별 영향 목록을 대조하세요.",
+    "updated": "2026-07-15T15:35:16.895Z"
+  },
+  "CVE-2026-32682": {
+    "summary": "NGINX Gateway Fabric에서 백엔드 필터가 포함된 일부 GRPCRoute 설정을 처리할 때 관리 프로세스가 종료될 수 있습니다.",
+    "action": "GRPCRoute 생성·수정 권한을 제한하고 backendRef 필터 변경 이력과 관리 프로세스 종료 시점을 대조하세요.",
+    "updated": "2026-06-18T12:57:26.063Z"
+  },
+  "CVE-2026-50107": {
+    "summary": "NGINX Gateway Fabric의 접근 로그 형식이 검증 없이 설정에 반영될 수 있습니다. 데이터 처리에 NGINX Plus나 Open Source를 사용하는 환경 모두 해당됩니다.",
+    "action": "NginxProxy 리소스에서 접근 로그 형식을 수정할 수 있는 주체를 확인하고 해당 필드의 변경 내역을 점검하세요.",
+    "updated": "2026-06-18T12:57:56.612Z"
+  },
+  "CVE-2026-11311": {
+    "summary": "NGINX Plus를 사용하는 Gateway Fabric에서 프록시와 인증 필터의 설정값이 검증 없이 반영돼 임의의 NGINX 설정이 추가될 수 있습니다.",
+    "action": "NginxProxy의 serverTokens와 AuthenticationFilter의 extraAuthArgs 설정을 검토하고 두 리소스에 대한 쓰기 권한을 제한하세요.",
+    "updated": "2026-06-17T15:42:37.296Z"
+  },
+  "CVE-2026-48142": {
+    "summary": "NGINX가 UTF-8 원본을 다른 문자 집합으로 변환할 때 메모리 일부가 노출되거나 워커가 재시작될 수 있습니다.",
+    "action": "정적 응답과 프록시 응답을 제공하는 location에서 source_charset이 UTF-8이고 charset이 함께 설정되는지 확인하세요.",
+    "updated": "2026-06-17T15:42:56.704Z"
+  },
+  "CVE-2026-42055": {
+    "summary": "NGINX가 HTTP/2나 gRPC 요청을 상위 서버로 전달할 때 일부 헤더 처리 설정에서 워커가 재시작되거나 환경에 따라 코드가 실행될 수 있습니다.",
+    "action": "HTTP/2 프록시와 gRPC 구간에서 잘못된 헤더 처리 정책과 대용량 헤더 버퍼 크기를 F5 공지의 적용 조건과 대조하세요.",
+    "updated": "2026-09-14T12:04:28.530Z"
+  },
+  "CVE-2026-42530": {
+    "summary": "NGINX Open Source에서 HTTP/3 QUIC 모듈을 사용하는 경우 워커가 재시작되거나 일부 환경에서 코드가 실행될 수 있습니다.",
+    "action": "HTTP/3를 제공하는 NGINX Open Source 인스턴스와 QUIC 모듈 사용 여부를 확인하고 해당 버전의 수정 사항을 검토하세요.",
+    "updated": "2026-07-16T12:04:40.146Z"
+  },
+  "CVE-2026-9256": {
+    "summary": "NGINX에서 rewrite 정규식의 캡처 범위가 겹치는 경우 워커가 재시작되거나 일부 환경에서 코드가 실행될 수 있습니다.",
+    "action": "리다이렉트나 쿼리 문자열 변경 규칙에서 캡처 범위가 겹치고 여러 캡처를 함께 참조하는지 점검하세요.",
+    "updated": "2026-08-25T12:05:55.163Z"
+  },
+  "CVE-2026-8711": {
+    "summary": "NGINX JavaScript에서 외부 요청의 값이 프록시 선택에 사용되면 워커가 재시작되거나 일부 환경에서 코드가 실행될 수 있습니다.",
+    "action": "ngx.fetch() 호출 구간에서 js_fetch_proxy가 클라이언트가 제어할 수 있는 변수에 의존하는지 확인하세요.",
+    "updated": "2026-05-21T18:29:16.674Z"
+  },
+  "CVE-2026-42926": {
+    "summary": "NGINX Open Source에서 HTTP/2 프록시와 요청 본문 재설정을 함께 사용하면 상위 서버로 전달되는 프레임에 의도하지 않은 데이터가 포함될 수 있습니다.",
+    "action": "상위 서버에 HTTP/2로 연결하는 구간에서 proxy_set_body를 사용하는지 확인하고 F5의 수정 공지를 검토하세요.",
+    "updated": "2026-05-13T16:16:54.456Z"
+  },
+  "CVE-2026-40460": {
+    "summary": "NGINX Plus와 Open Source에서 HTTP/3 QUIC을 사용하면 출발지 IP를 기반으로 한 접근 제어나 요청 속도 제한이 우회될 수 있습니다.",
+    "action": "QUIC을 사용하는 서비스에서 IP 주소에 의존하는 허용 정책과 요청 제한 정책을 파악하고 영향 버전을 대조하세요.",
+    "updated": "2026-05-13T16:06:43.631Z"
+  },
+  "CVE-2026-42946": {
+    "summary": "NGINX의 SCGI 또는 uWSGI 상위 서버 응답이 전송 중 변조되면 워커 메모리 일부가 노출되거나 워커가 재시작될 수 있습니다.",
+    "action": "scgi_pass와 uwsgi_pass를 사용하는 구간을 식별하고 상위 서버와의 통신 경로에서 응답을 보호하는지 확인하세요.",
+    "updated": "2026-05-13T16:06:56.898Z"
+  },
+  "CVE-2026-42934": {
+    "summary": "NGINX에서 문자 집합 매핑을 사용하고 프록시 버퍼링을 끄면 메모리 일부가 노출되거나 워커가 재시작될 수 있습니다.",
+    "action": "proxy_pass를 사용하는 구간에서 버퍼링을 끈 상태로 charset, source_charset, charset_map을 함께 적용하는지 확인하세요.",
+    "updated": "2026-06-08T20:34:05.147Z"
+  },
+  "CVE-2026-42945": {
+    "summary": "NGINX에서 연속된 URL 재작성 규칙이 쿼리 문자열과 정규식 캡처를 처리할 때 워커가 재시작되거나 일부 환경에서 코드가 실행될 수 있습니다.",
+    "action": "rewrite 다음에 rewrite, if 또는 set이 이어지는 구간의 캡처 변수와 쿼리 문자열 처리 방식을 점검하세요.",
+    "updated": "2026-09-10T12:04:53.533Z"
+  },
+  "CVE-2026-40701": {
+    "summary": "NGINX에서 클라이언트 인증서 검증과 OCSP 조회를 함께 사용하면 데이터 일부가 변경되거나 워커가 재시작될 수 있습니다.",
+    "action": "클라이언트 인증서를 필수 또는 선택으로 검증하는 서버에서 ssl_ocsp와 DNS resolver 설정을 함께 확인하세요.",
+    "updated": "2026-05-13T16:07:37.463Z"
+  },
+  "CVE-2026-40423": {
+    "summary": "BIG-IP 가상 서버에 SIP 프로파일을 적용하면 특정 트래픽을 처리하는 동안 TMM이 종료될 수 있습니다.",
+    "action": "SIP 프로파일이 연결된 가상 서버와 해당 장비의 TMM 종료 이력을 확인하고 F5 공지에서 영향 버전을 대조하세요.",
+    "updated": "2026-05-13T16:07:50.706Z"
+  },
+  "CVE-2026-42930": {
+    "summary": "BIG-IP의 Appliance 모드에서 Administrator 역할을 가진 인증 사용자가 iControl REST를 통해 모드의 제한을 우회할 수 있습니다.",
+    "action": "Appliance 모드를 사용하는 장비에서 Administrator 계정과 iControl REST 접근 권한을 확인하세요.",
+    "updated": "2026-05-14T03:56:17.520Z"
+  },
+  "CVE-2026-24464": {
+    "summary": "BIG-IP의 Appliance 모드에서 관리자 권한을 가진 인증 사용자가 iControl REST를 통해 허용 범위 밖의 파일을 삭제할 수 있습니다.",
+    "action": "Appliance 모드 사용 여부를 확인하고 관리자 계정의 REST API 접근 내역과 파일 삭제 이력을 검토하세요.",
+    "updated": "2026-05-13T16:08:17.492Z"
+  },
+  "CVE-2026-39458": {
+    "summary": "BIG-IP에서 DNS 캐시를 사용할 때 특정 트래픽으로 TMM이 종료될 수 있습니다. SSL Orchestrator와 Advanced WAF의 DoS 보호 구성도 점검 대상입니다.",
+    "action": "DNS 프로파일 외에 SSL Orchestrator와 Advanced WAF에서 DNS 캐시를 사용하는지 확인하고 TMM 종료 이력을 대조하세요.",
+    "updated": "2026-08-24T21:39:14.540Z"
+  },
+  "CVE-2026-41959": {
+    "summary": "네트워크 진단 기능의 권한 설정 문제로 인증 사용자가 대상 시스템의 네트워크 상태를 조회할 수 있습니다.",
+    "action": "BIG-IP와 BIG-IQ의 tmsh 진단 명령 사용 권한을 점검하세요. BIG-IP에서는 iControl REST 권한도 확인하세요.",
+    "updated": "2026-05-13T16:08:46.551Z"
+  },
+  "CVE-2026-42406": {
+    "summary": "BIG-IP와 BIG-IQ에서 Certificate Manager 이상의 권한을 가진 인증 사용자가 설정 객체를 수정해 임의의 명령을 실행할 수 있습니다.",
+    "action": "인증서 관리 권한을 부여한 계정과 설정 객체 변경 이력을 검토하고 두 제품의 영향 버전을 각각 확인하세요.",
+    "updated": "2026-05-14T03:56:11.791Z"
+  },
+  "CVE-2026-42058": {
+    "summary": "BIG-IP에서 인증 사용자가 iControl REST를 통해 장비의 로컬 사용자 계정 이름을 알아낼 수 있습니다.",
+    "action": "iControl REST 접근 권한과 계정 정보 조회 이력을 확인하고 불필요한 관리 API 접근을 제한하세요.",
+    "updated": "2026-07-02T15:10:35.781Z"
+  },
+  "CVE-2026-32643": {
+    "summary": "BIG-IP와 BIG-IQ의 설정 객체 변경을 통해 임의의 명령이 실행될 수 있습니다. 인증된 사용자에게 Certificate Manager 이상의 권한이 있어야 합니다.",
+    "action": "두 제품에서 Certificate Manager 이상의 계정과 설정 변경 기록을 확인하고 해당 CVE의 수정 범위를 대조하세요.",
+    "updated": "2026-05-14T03:56:15.259Z"
+  },
+  "CVE-2026-42937": {
+    "summary": "BIG-IP와 BIG-IQ에서 권한 설정 문제로 인증 사용자가 인접 네트워크 정보를 조회할 수 있습니다.",
+    "action": "tmsh의 ARP·NDP 조회 권한을 점검하세요. BIG-IP는 iControl REST를 통한 접근 범위도 함께 확인하세요.",
+    "updated": "2026-05-13T16:09:45.227Z"
+  },
+  "CVE-2026-39455": {
+    "summary": "LDAP 인증을 사용하는 BIG-IP 관리 화면에서 특정 트래픽으로 httpd 프로세스의 파일 디스크립터가 소진될 수 있습니다.",
+    "action": "관리 화면의 LDAP 인증 사용 여부와 httpd의 파일 디스크립터 사용량을 점검하고 영향 버전을 확인하세요.",
+    "updated": "2026-05-13T16:09:59.231Z"
+  },
+  "CVE-2026-32673": {
+    "summary": "BIG-IP의 스크립트 기반 모니터를 통해 Resource Administrator 또는 Administrator 사용자가 더 높은 권한으로 시스템 명령을 실행할 수 있습니다.",
+    "action": "스크립트 기반 모니터를 관리하는 계정과 변경 이력을 확인하세요. Appliance 모드에서는 보안 경계가 우회될 위험도 검토하세요.",
+    "updated": "2026-05-14T03:56:08.298Z"
+  },
+  "CVE-2026-41217": {
+    "summary": "BIG-IP의 일부 tmsh 명령을 통해 Resource Administrator 또는 Administrator 사용자가 더 높은 권한으로 시스템 명령을 실행할 수 있습니다.",
+    "action": "해당 역할의 계정과 tmsh 사용 기록을 점검하세요. Appliance 모드의 제한을 벗어날 수 있으므로 이 모드의 장비도 영향 범위를 확인하세요.",
+    "updated": "2026-05-13T16:10:27.929Z"
+  },
+  "CVE-2026-34176": {
+    "summary": "BIG-IP Appliance 모드에서 인증된 사용자가 iControl REST를 통해 권한 경계를 넘어 시스템 명령을 실행할 수 있습니다.",
+    "action": "Appliance 모드 사용 여부와 iControl REST 접근 권한을 확인하고 관리 API 호출 이력을 검토하세요.",
+    "updated": "2026-05-14T03:56:19.828Z"
+  },
+  "CVE-2026-42063": {
+    "summary": "BIG-IP의 Resource Administrator 또는 Administrator 계정이 iControl SOAP을 통해 민감한 파일을 내려받을 수 있습니다.",
+    "action": "두 역할을 부여한 계정과 관리 자동화 도구의 SOAP 사용 범위를 확인하세요.",
+    "updated": "2026-05-13T16:10:54.359Z"
+  },
+  "CVE-2026-39459": {
+    "summary": "BIG-IP에서 Manager 이상 권한으로 iControl REST나 tmsh를 통해 만든 설정 객체가 임의 명령 실행을 허용할 수 있습니다.",
+    "action": "Manager 이상 계정의 권한을 검토하고 관리 API와 tmsh에서 생성한 설정 객체를 대조하세요.",
+    "updated": "2026-11-20T19:34:20.552Z"
+  },
+  "CVE-2026-41953": {
+    "summary": "BIG-IP에서 Resource Administrator 이상 권한을 가진 사용자가 설정 객체를 변경해 권한을 높일 수 있습니다.",
+    "action": "해당 역할을 가진 계정과 최근 설정 변경 이력을 확인하세요.",
+    "updated": "2026-05-14T03:56:16.422Z"
+  },
+  "CVE-2026-40631": {
+    "summary": "BIG-IP에서 Resource Administrator 또는 Administrator가 iControl SOAP으로 설정 객체를 변경해 권한을 높일 수 있습니다.",
+    "action": "SOAP 관리 연동에 사용하는 계정의 역할과 설정 변경 이력을 확인하세요.",
+    "updated": "2026-11-20T19:34:43.875Z"
+  },
+  "CVE-2026-40698": {
+    "summary": "BIG-IP와 BIG-IQ에서 Resource Administrator 이상 권한으로 iControl REST나 tmsh에서 SNMP 설정을 만들 때 권한 상승이 발생할 수 있습니다.",
+    "action": "두 제품의 관리 계정 권한과 최근 추가된 SNMP 설정을 확인하세요.",
+    "updated": "2026-05-14T03:56:20.934Z"
+  },
+  "CVE-2026-42924": {
+    "summary": "BIG-IP에서 Resource Administrator 또는 Administrator가 iControl SOAP으로 SNMP 설정을 생성해 권한을 높일 수 있습니다.",
+    "action": "SOAP 사용 계정의 권한과 승인된 SNMP 설정 목록을 실제 설정과 대조하세요.",
+    "updated": "2026-11-20T19:35:09.099Z"
+  },
+  "CVE-2026-40060": {
+    "summary": "BIG-IP 가상 서버에 Advanced WAF 또는 ASM 보안 정책이 연결된 경우 요청 처리 중 bd 프로세스가 종료될 수 있습니다.",
+    "action": "가상 서버별 보안 정책 연결 상태와 bd 프로세스의 비정상 종료 이력을 확인하세요.",
+    "updated": "2026-05-13T16:12:34.820Z"
+  },
+  "CVE-2026-42409": {
+    "summary": "HTTP/2 프로파일과 응답 또는 리디렉션을 처리하는 iRule을 함께 적용한 가상 서버에서 TMM이 종료될 수 있습니다.",
+    "action": "HTTP/2 가상 서버에 연결한 iRule의 HTTP::redirect 또는 HTTP::respond 사용 여부를 확인하세요.",
+    "updated": "2026-05-13T16:12:48.171Z"
+  },
+  "CVE-2026-41227": {
+    "summary": "BIG-IP HTTP/2 가상 서버에서 Layer 7 DoS Protection을 사용하면 메모리 사용량이 증가해 TMM이 종료될 수 있습니다.",
+    "action": "HTTP/2와 L7 DoS 방어를 함께 적용한 가상 서버를 찾고 메모리 사용량과 TMM 종료 이력을 확인하세요.",
+    "updated": "2026-05-13T16:13:01.466Z"
+  },
+  "CVE-2026-40061": {
+    "summary": "BIG-IP DNS를 활성화한 경우 Resource Administrator 또는 Administrator가 iControl REST나 tmsh를 통해 더 높은 권한으로 명령을 실행할 수 있습니다. Appliance 모드의 권한 경계도 영향을 받을 수 있습니다.",
+    "action": "DNS 모듈 활성화 여부와 해당 역할을 가진 계정의 관리 접근 범위를 확인하세요.",
+    "updated": "2026-05-14T03:56:23.162Z"
+  },
+  "CVE-2026-35062": {
+    "summary": "BIG-IP iControl SOAP에 인증된 사용자가 다른 계정의 정보를 열람할 수 있습니다.",
+    "action": "SOAP 연동에 사용하는 계정과 계정 정보에 접근할 수 있는 관리 주체를 확인하세요.",
+    "updated": "2026-05-13T16:13:30.427Z"
+  },
+  "CVE-2026-40618": {
+    "summary": "SSL 프로파일이 연결된 가상 서버에서 TMM이 종료될 수 있습니다. Intel QAT가 없는 BIG-IP VE 또는 하드웨어 암호화 가속을 끈 장비가 해당합니다.",
+    "action": "VE는 QAT 사용 환경을, 물리 장비는 crypto.hwacceleration 설정을 확인한 뒤 SSL 가상 서버를 점검하세요.",
+    "updated": "2026-05-13T16:13:44.066Z"
+  },
+  "CVE-2026-41956": {
+    "summary": "UDP 가상 서버에 Classification 프로파일을 적용하면 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "UDP 가상 서버별 Classification 프로파일 연결 상태와 TMM 종료 이력을 확인하세요.",
+    "updated": "2026-05-13T16:13:57.444Z"
+  },
+  "CVE-2026-42920": {
+    "summary": "BIG-IP UDP 가상 서버에서 Client SSL 프로파일의 Allow Dynamic Record Sizing 옵션을 사용하면 TMM이 종료될 수 있습니다.",
+    "action": "UDP 가상 서버에 연결된 Client SSL 프로파일에서 해당 옵션의 활성화 여부를 확인하세요.",
+    "updated": "2026-05-13T16:14:10.743Z"
+  },
+  "CVE-2026-40629": {
+    "summary": "SSL 프로파일을 사용하는 가상 서버에서 신규 클라이언트 연결 처리가 중단될 수 있습니다.",
+    "action": "SSL 프로파일을 적용한 가상 서버를 파악하고 신규 연결의 성공 여부를 기존 세션과 구분해 확인하세요.",
+    "updated": "2026-05-13T16:14:24.119Z"
+  },
+  "CVE-2026-42919": {
+    "summary": "BIG-IP에서 관리 권한을 가진 인증 사용자가 권한을 높여 보안 경계를 넘어설 수 있습니다.",
+    "action": "Appliance 모드 운영 여부와 관리 권한을 부여한 계정을 확인하고 F5 공지에서 적용 조건을 대조하세요.",
+    "updated": "2026-05-14T03:56:24.244Z"
+  },
+  "CVE-2026-41218": {
+    "summary": "BIG-IP 가상 서버에서 PEM 관련 iRule을 사용하면 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "가상 서버별 iRule에서 가입자 정책, 트래픽 분류 및 URL 분류 명령을 사용하는지 확인하세요.",
+    "updated": "2026-05-13T16:14:52.215Z"
+  },
+  "CVE-2026-42781": {
+    "summary": "BIG-IP FastL4에서 ePVA 가속을 사용할 때 로컬 이더넷 트래픽으로 ePVA와 TMM의 자원 사용량이 증가할 수 있습니다.",
+    "action": "FastL4의 ePVA 가속 설정과 동일 네트워크 구간의 트래픽 변화, 장비 자원 사용량을 함께 확인하세요.",
+    "updated": "2026-05-13T16:15:08.246Z"
+  },
+  "CVE-2026-20916": {
+    "summary": "BIG-IQ에서 낮은 권한의 iControl REST 사용자도 임의의 파일을 생성하거나 변경할 수 있습니다.",
+    "action": "BIG-IQ 관리 API에 접근하는 계정과 파일 변경 이력을 확인하세요.",
+    "updated": "2026-05-13T16:15:23.105Z"
+  },
+  "CVE-2026-41957": {
+    "summary": "BIG-IP와 BIG-IQ의 웹 관리 화면에서 인증된 사용자가 원격으로 코드를 실행할 수 있습니다.",
+    "action": "두 제품의 웹 관리 화면에 접근 가능한 계정과 관리망 범위를 확인하고 각각의 수정 공지를 대조하세요.",
+    "updated": "2026-05-14T03:56:14.099Z"
+  },
+  "CVE-2026-42408": {
+    "summary": "BIG-IP DNS가 활성화된 경우 높은 권한을 가진 인증 사용자가 tmsh에서 민감한 정보를 열람할 수 있습니다.",
+    "action": "DNS 모듈을 활성화한 장비에서 tmsh 접근 권한과 관리 명령 사용 이력을 확인하세요.",
+    "updated": "2026-05-13T16:15:52.300Z"
+  },
+  "CVE-2026-40067": {
+    "summary": "BIG-IP 가상 서버에 APM 접근 정책을 연결한 경우 트래픽 처리 중 apmd 프로세스가 종료될 수 있습니다.",
+    "action": "APM 접근 정책을 사용하는 가상 서버와 apmd 비정상 종료 이력을 확인하세요.",
+    "updated": "2026-05-13T16:16:07.266Z"
+  },
+  "CVE-2026-40699": {
+    "summary": "BIG-IP 웹 관리 화면의 일부 페이지에서 낮은 권한의 인증 사용자도 민감한 정보를 볼 수 있습니다.",
+    "action": "웹 관리 화면 접근 계정과 역할별 정보 열람 범위를 점검하세요.",
+    "updated": "2026-05-13T16:41:41.603Z"
+  },
+  "CVE-2026-34019": {
+    "summary": "BIG-IP 정적 또는 동적 라우팅에 BFD를 구성하면 TMM이 BFD 패킷 처리를 중단해 경로 전환이 발생할 수 있습니다.",
+    "action": "BFD를 사용하는 경로를 파악하고 BFD 세션 장애 시점과 라우팅 전환 이력을 대조하세요.",
+    "updated": "2026-05-13T16:16:34.572Z"
+  },
+  "CVE-2026-42780": {
+    "summary": "BIG-IP SSL Orchestrator에서 높은 권한의 인증 사용자가 허용된 경로를 벗어나 로컬 파일을 덮어쓰거나 삭제·손상시킬 수 있습니다.",
+    "action": "SSL Orchestrator의 관리 권한과 파일 변경 이력을 검토하고 BIG-IP와 SSL Orchestrator의 영향 버전을 각각 확인하세요.",
+    "updated": "2026-05-13T16:16:50.731Z"
+  },
+  "CVE-2026-41219": {
+    "summary": "BIG-IP 진단 자료인 QKView 파일에 민감한 정보가 남아 낮은 권한의 사용자도 해당 정보를 읽을 수 있습니다.",
+    "action": "QKView 파일의 저장 위치와 열람 권한을 확인하고 외부 공유 전에 민감정보 포함 여부를 검토하세요.",
+    "updated": "2026-05-13T17:03:02.422Z"
+  },
+  "CVE-2026-40462": {
+    "summary": "BIG-IP의 iControl REST와 tmsh에서 권한이 잘못 적용돼 인증된 사용자가 민감한 정보를 열람할 수 있습니다.",
+    "action": "관리 API와 tmsh에 접근하는 계정의 역할 및 정보 열람 권한을 확인하세요.",
+    "updated": "2026-05-13T16:36:38.963Z"
+  },
+  "CVE-2026-28758": {
+    "summary": "BIG-IP DNS를 활성화한 환경에서 장비 추가 작업에 사용한 SSH 비밀번호가 iControl REST 응답과 감사 로그에 평문으로 남을 수 있습니다.",
+    "action": "감사 로그와 API 응답 보관처의 접근 권한을 점검하고 노출된 비밀번호는 교체하세요.",
+    "updated": "2026-05-13T16:17:28.635Z"
+  },
+  "CVE-2026-41954": {
+    "summary": "BIG-IP와 BIG-IQ에서 Resource Administrator 권한을 가진 사용자가 iControl REST 또는 tmsh를 통해 민감한 정보를 열람할 수 있습니다.",
+    "action": "두 제품에서 해당 역할을 가진 계정과 관리 API 및 셸 접근 범위를 검토하세요.",
+    "updated": "2026-05-13T16:17:41.943Z"
+  },
+  "CVE-2026-40435": {
+    "summary": "BIG-IP httpd의 IP 기반 접근 제한이 일부 경로에 적용되지 않아 차단 대상 주소에서도 연결이 이뤄질 수 있습니다.",
+    "action": "httpd 접근 제한을 사용하는 장비를 파악하고 관리망 방화벽의 허용 범위도 확인하세요.",
+    "updated": "2026-05-13T16:17:55.858Z"
+  },
+  "CVE-2026-40703": {
+    "summary": "BIG-IP 웹 관리 대시보드에서 사용자의 의도와 다른 요청이 전송될 수 있는 사이트 간 요청 위조 취약점이 확인됐습니다.",
+    "action": "대시보드 접근 범위와 운영 중인 BIG-IP 버전을 확인하고 F5 공지의 수정 지침을 검토하세요.",
+    "updated": "2026-05-13T16:18:09.574Z"
+  },
+  "CVE-2026-27651": {
+    "summary": "NGINX Open Source와 NGINX Plus의 메일 HTTP 인증 모듈에서 특정 인증 방식과 재시도 설정이 함께 적용되면 워커 프로세스가 종료될 수 있습니다.",
+    "action": "CRAM-MD5 또는 APOP 인증 사용 여부와 인증 서버가 Auth-Wait 응답 헤더로 재시도를 허용하는지 함께 확인하세요.",
+    "updated": "2026-07-15T01:13:39.490Z"
+  },
+  "CVE-2026-27654": {
+    "summary": "NGINX Open Source와 NGINX Plus의 WebDAV 처리 중 워커가 종료되거나 문서 루트 밖의 원본 또는 대상 파일명이 변경될 수 있습니다.",
+    "action": "WebDAV MOVE 또는 COPY를 허용한 설정에서 접두어 기반 location과 alias를 함께 쓰는지 확인하세요.",
+    "updated": "2026-07-15T01:13:37.047Z"
+  },
+  "CVE-2026-28755": {
+    "summary": "NGINX Open Source와 NGINX Plus의 stream TLS 연결에서 OCSP로 클라이언트 인증서 폐기를 확인한 뒤에도 TLS 연결이 성립할 수 있습니다.",
+    "action": "stream 설정에 ssl_verify_client on과 ssl_ocsp on이 함께 적용됐는지 확인하고 수정 버전을 검토하세요.",
+    "updated": "2026-03-24T15:24:16.108Z"
+  },
+  "CVE-2026-28753": {
+    "summary": "NGINX Open Source와 NGINX Plus의 메일 프록시에서 DNS 응답 처리 오류로 인해 상위 SMTP 서버로 전달하는 요청 헤더가 변조될 수 있습니다.",
+    "action": "SMTP 프록시 사용 여부와 DNS 응답을 제공하는 서버의 신뢰 범위를 확인하세요.",
+    "updated": "2026-03-24T15:24:34.995Z"
+  },
+  "CVE-2026-32647": {
+    "summary": "NGINX Open Source와 NGINX Plus에서 MP4 파일 처리 중 워커 프로세스가 종료되거나 코드가 실행될 수 있습니다.",
+    "action": "MP4 모듈 빌드 여부, mp4 지시어 설정과 외부에서 제공한 파일을 해당 모듈로 처리하는 경로를 확인하세요.",
+    "updated": "2026-07-15T01:07:50.616Z"
+  },
+  "CVE-2026-27784": {
+    "summary": "32비트 NGINX Open Source의 MP4 처리 모듈에서 메모리 오류로 워커 프로세스가 종료될 수 있습니다.",
+    "action": "32비트 빌드인지 먼저 확인하고 MP4 모듈과 mp4 지시어, 외부 파일 처리 여부를 점검하세요.",
+    "updated": "2026-07-15T01:12:57.824Z"
+  },
+  "CVE-2026-2507": {
+    "summary": "BIG-IP AFM 또는 BIG-IP DDoS를 활성화한 경우 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "장비별 AFM 및 DDoS 모듈 활성화 상태와 TMM 종료 이력을 확인하세요.",
+    "updated": "2026-02-18T17:52:18.117Z"
+  },
+  "CVE-2026-22549": {
+    "summary": "F5 BIG-IP Container Ingress Services에서 Kubernetes 클러스터의 Secret을 읽을 수 있는 권한이 과도하게 부여될 수 있습니다.",
+    "action": "CIS 서비스 계정에 연결한 RBAC 역할과 Secret 조회가 허용된 네임스페이스 범위를 확인하세요.",
+    "updated": "2026-02-04T15:58:22.668Z"
+  },
+  "CVE-2026-1642": {
+    "summary": "NGINX Open Source와 NGINX Plus가 TLS로 상위 서버에 연결할 때 중간자 위치와 추가 조건이 맞으면 응답에 평문 데이터가 삽입될 수 있습니다.",
+    "action": "상위 서버와 TLS로 통신하는 프록시 경로를 파악하고 F5 공지에서 해당 버전의 조치 지침을 확인하세요.",
+    "updated": "2026-02-05T05:25:39.303Z"
+  },
+  "CVE-2026-22548": {
+    "summary": "BIG-IP 가상 서버에 Advanced WAF 또는 ASM 정책이 적용된 경우 특정 요청과 추가 조건이 겹치면 bd 프로세스가 종료될 수 있습니다.",
+    "action": "정책을 연결한 가상 서버와 bd 종료 이력을 확인하고 F5 공지에서 영향 범위를 대조하세요.",
+    "updated": "2026-02-04T16:04:59.113Z"
+  },
+  "CVE-2026-20732": {
+    "summary": "BIG-IP 웹 관리 화면의 일부 페이지에서 오류 메시지가 위조될 수 있습니다.",
+    "action": "관리 화면에 표시된 오류를 장비 로그와 대조하고 설치 버전이 영향 범위에 포함되는지 확인하세요.",
+    "updated": "2026-02-04T16:08:05.470Z"
+  },
+  "CVE-2026-20730": {
+    "summary": "Windows용 BIG-IP Edge Client와 브라우저 VPN 클라이언트에서 민감한 정보가 노출될 수 있습니다.",
+    "action": "Windows 단말에 설치한 Edge Client와 브라우저 VPN 클라이언트의 버전을 각각 확인하세요.",
+    "updated": "2026-02-04T16:10:57.286Z"
+  },
+  "CVE-2026-144468": {
+    "summary": "NGINX Unit 관리 도구에서 로컬 사용자의 권한 상승 위험이 보고됐습니다. 이 기록은 AISLE이 등록했습니다.",
+    "action": "NGINX Unit 1.29.0~1.35.0을 사용하는지 확인하고 관리 도구를 실행하는 계정과 로컬 사용자 권한을 검토하세요.",
+    "updated": "2026-12-08T21:08:41.739Z"
+  },
+  "CVE-2025-36546": {
+    "summary": "F5OS에서 Appliance 모드를 켜기 전에 허용한 root SSH 키 인증이 모드 전환 후에도 유지될 수 있습니다.",
+    "action": "전환 전 키 인증 설정 이력과 root 키 관리 상태를 확인하고 F5OS 장비와 섀시별 공지 범위를 대조하세요.",
+    "updated": "2026-02-26T18:28:44.047Z"
+  },
+  "CVE-2023-41373": {
+    "summary": "BIG-IP 설정 화면에서 인증된 사용자가 시스템 명령을 실행하거나 Appliance 모드의 권한 경계를 넘을 수 있습니다.",
+    "action": "관리 화면의 사용자 권한과 접근 기록을 검토하고 Appliance 모드를 포함해 사용 중인 버전을 공지와 대조하세요.",
+    "updated": "2024-09-19T13:37:18.452Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.0.3 · 16.1.4.1 · 15.1.10.2 · 14.1.5.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.0.3",
+      "16.1.4.1",
+      "15.1.10.2",
+      "14.1.5.6"
+    ]
+  },
+  "CVE-2025-14727": {
+    "summary": "NGINX Ingress Controller에서 경로를 다시 쓰는 nginx.org/rewrite-target 어노테이션의 검증에 문제가 있습니다.",
+    "action": "이 어노테이션을 사용하는 Ingress와 변경 권한을 점검하세요. 공개 설명에는 구체적인 영향이 없어 F5 공지의 적용 조건을 확인하세요.",
+    "updated": "2026-11-03T22:02:51.647Z"
+  },
+  "CVE-2025-61990": {
+    "summary": "여러 블레이드를 사용하는 플랫폼에서 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "섀시에 실제로 사용하는 블레이드가 두 개 이상인지 확인하고 BIG-IP와 BIG-IP Next의 대상 버전을 각각 대조하세요.",
+    "updated": "2026-02-26T16:57:29.729Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-57780": {
+    "summary": "F5OS-A와 F5OS-C에서 로컬 접근이 가능한 인증 사용자가 허용된 범위를 넘어 권한을 높일 수 있습니다.",
+    "action": "로컬 접근이 가능한 계정과 부여된 역할을 확인하세요. 어플라이언스와 섀시의 F5OS 버전을 각각 공지와 대조하세요.",
+    "updated": "2026-02-26T16:57:30.548Z"
+  },
+  "CVE-2025-61933": {
+    "summary": "BIG-IP APM의 반사형 스크립트 삽입 취약점으로 로그아웃 상태인 사용자의 브라우저에서 스크립트가 실행될 수 있습니다.",
+    "action": "APM을 제공하는 서비스와 설치 버전을 확인하세요. 공개 설명에 해당 페이지가 명시되지 않아 제외 여부는 F5 공지에서 확인하세요.",
+    "updated": "2026-02-26T16:57:31.243Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-58071": {
+    "summary": "BIG-IP에서 IPsec을 구성하면 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "IPsec 구성 여부를 확인하고 BIG-IP와 BIG-IP Next CNF·Kubernetes 환경별로 설치 버전을 대조하세요.",
+    "updated": "2026-02-26T16:57:31.722Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-61935": {
+    "summary": "가상 서버에 BIG-IP Advanced WAF 또는 ASM 보안 정책을 연결하면 요청을 검사하는 bd 프로세스가 종료될 수 있습니다.",
+    "action": "보안 정책이 실제로 연결된 가상 서버를 확인하고 해당 장비의 설치 버전과 bd 종료 이력을 점검하세요.",
+    "updated": "2026-02-26T16:57:32.199Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-53860": {
+    "summary": "F5 rSeries에서 높은 권한으로 인증한 사용자가 FIPS 하드웨어 보안 모듈의 민감한 정보에 접근할 수 있습니다.",
+    "action": "FIPS HSM을 탑재한 장비의 F5OS-A 버전과 관리자별 접근 권한을 점검하세요.",
+    "updated": "2025-10-16T19:59:33.670Z"
+  },
+  "CVE-2025-60015": {
+    "summary": "F5OS-A와 F5OS-C에서 할당된 메모리 범위를 벗어나 데이터를 쓰는 오류로 메모리가 손상될 수 있습니다.",
+    "action": "어플라이언스와 섀시의 F5OS 버전을 각각 확인하세요. 공개 설명에 추가 구성 조건이 없어 공식 공지의 적용 범위를 대조하세요.",
+    "updated": "2026-02-26T16:57:33.717Z"
+  },
+  "CVE-2025-54755": {
+    "summary": "BIG-IP 웹 관리 화면에서 높은 권한으로 인증한 사용자가 허용 범위 밖의 파일에 접근할 수 있습니다.",
+    "action": "웹 관리 화면에 접근할 수 있는 고권한 계정과 파일 접근 이력을 확인하고 설치 버전을 공지와 대조하세요.",
+    "updated": "2026-01-23T20:10:19.332Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-59483": {
+    "summary": "BIG-IP 웹 관리 화면에서 특정 URL을 검증하는 과정에 문제가 있습니다.",
+    "action": "관리 화면과 tmsh의 사용 권한 및 설치 버전을 확인하세요. 공개 설명에는 대상 URL과 구체적인 영향이 명시되지 않았습니다.",
+    "updated": "2025-10-16T19:51:09.993Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-61974": {
+    "summary": "가상 서버에 Client SSL 프로파일을 연결한 환경에서 요청 처리 중 메모리 사용량이 증가할 수 있습니다.",
+    "action": "Client SSL 프로파일이 연결된 가상 서버와 메모리 사용 추이를 확인하고 BIG-IP와 Next 제품별 영향 범위를 대조하세요.",
+    "updated": "2026-02-26T16:57:34.205Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-59481": {
+    "summary": "BIG-IP에서 Resource Administrator 이상의 인증 사용자가 iControl REST 또는 tmsh를 통해 더 높은 권한으로 시스템 명령을 실행할 수 있습니다.",
+    "action": "관리 계정과 자동화 계정의 역할을 확인하고 iControl REST와 tmsh 사용 권한을 필요한 범위로 제한하세요.",
+    "updated": "2026-02-26T16:57:34.906Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-61960": {
+    "summary": "BIG-IP APM의 Portal Access 가상 서버에서 요청별 정책을 사용하면 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "Portal Access를 제공하는 가상 서버별로 요청별 정책의 연결 여부를 확인하고 해당 장비의 버전을 점검하세요.",
+    "updated": "2026-02-26T16:57:35.430Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1"
+    ]
+  },
+  "CVE-2025-61955": {
+    "summary": "F5OS-A와 F5OS-C에 로컬로 접근할 수 있는 인증 사용자가 부여받은 권한을 넘어설 수 있습니다.",
+    "action": "로컬 로그인 권한이 있는 사용자를 확인하고 F5OS-A와 F5OS-C 각각의 설치 버전을 수정 내역과 대조하세요.",
+    "updated": "2026-02-26T16:57:35.967Z"
+  },
+  "CVE-2025-54854": {
+    "summary": "BIG-IP APM의 OAuth 접근 프로파일을 가상 서버에 연결한 경우 접근 정책을 처리하는 apmd 프로세스가 종료될 수 있습니다.",
+    "action": "가상 서버에서 OAuth Resource Server 또는 Resource Client 프로파일을 사용하는지 확인하고 apmd 종료 이력을 점검하세요.",
+    "updated": "2026-02-26T16:57:36.498Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-61958": {
+    "summary": "BIG-IP에서 Resource Administrator 이상의 사용자가 iHealth 명령과 관련된 문제로 tmsh 제한을 우회해 셸에 접근할 수 있습니다.",
+    "action": "해당 역할을 가진 계정의 접근 권한을 검토하세요. Appliance 모드에서도 보안 경계를 넘어설 수 있어 설치 버전을 확인해야 합니다.",
+    "updated": "2026-02-26T16:57:36.951Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.2 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.2",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-58096": {
+    "summary": "BIG-IP에서 TCP·UDP 송신 체크섬 처리를 소프트웨어 전용으로 설정한 경우 TMM이 종료될 수 있습니다.",
+    "action": "tm.tcpudptxchecksum 값이 기본값과 다른 Software-only로 설정됐는지 확인하고 대상 장비의 버전을 대조하세요.",
+    "updated": "2026-02-26T16:57:37.860Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-54858": {
+    "summary": "BIG-IP Advanced WAF·ASM에서 형식이 잘못된 JSON 스키마가 포함된 보안 정책을 적용하면 bd 프로세스가 종료될 수 있습니다.",
+    "action": "가상 서버에 연결한 정책의 JSON 콘텐츠 프로파일을 확인하고 등록된 스키마의 형식을 검증하세요.",
+    "updated": "2026-02-26T16:57:38.567Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-58120": {
+    "summary": "BIG-IP Next의 CNF·SPK·Kubernetes 환경에서 HTTP/2 Ingress를 구성하면 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "각 클러스터에서 HTTP/2 Ingress를 사용하는지 확인하고 배포한 BIG-IP Next 제품별 설치 버전을 공지와 대조하세요.",
+    "updated": "2026-02-26T16:57:39.492Z"
+  },
+  "CVE-2025-60013": {
+    "summary": "rSeries의 FIPS 모듈을 초기화할 때 높은 권한을 가진 관리자의 암호 입력을 처리하는 과정에서 시스템 명령이 실행되거나 초기화가 실패할 수 있습니다.",
+    "action": "FIPS HSM 초기화 전에 F5OS-A 버전과 초기화 권한을 점검하고 F5 공지의 수정 내역을 확인하세요.",
+    "updated": "2026-02-26T16:57:39.947Z"
+  },
+  "CVE-2025-61951": {
+    "summary": "BIG-IP에서 가상 서버와 백엔드가 모두 DTLS 1.2를 사용하고 백엔드가 클라이언트를 인증하는 일부 구성에서 TMM이 종료될 수 있습니다.",
+    "action": "Server SSL 프로파일에 인증서와 키가 등록되어 있고 SSL Sign Hash가 ANY인지 확인하세요. 백엔드의 DTLS 1.2와 클라이언트 인증 설정도 함께 점검하세요.",
+    "updated": "2026-02-26T16:57:40.404Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 16.1.6.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "16.1.6.1"
+    ]
+  },
+  "CVE-2025-53856": {
+    "summary": "BIG-IP 가상 서버 또는 NAT·SNAT 객체가 ePVA 하드웨어 가속 기능을 사용하면 트래픽 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "F5 문서 K12837에서 장비의 ePVA 탑재 여부를 확인하고 실제 가속 기능을 사용하는 가상 서버와 NAT·SNAT 객체를 점검하세요.",
+    "updated": "2026-02-26T16:57:40.835Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-54479": {
+    "summary": "가상 서버에 분류 프로파일을 적용하고 HTTP와 HTTP/2 프로파일을 모두 연결하지 않은 경우 TMM이 종료될 수 있습니다.",
+    "action": "BIG-IP PEM과 BIG-IP Next 환경에서 분류 프로파일이 연결된 가상 서버를 찾아 HTTP 또는 HTTP/2 프로파일 사용 여부를 대조하세요.",
+    "updated": "2026-02-26T16:57:41.358Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-59778": {
+    "summary": "VELOS의 F5OS-C 파티션 관리 영역에서 허용 IP 주소 기능을 구성하면 여러 컨테이너가 종료될 수 있습니다.",
+    "action": "파티션별 Allowed IP Addresses 설정과 컨테이너 종료 이력을 확인하고 F5OS-C 설치 버전을 공지와 대조하세요.",
+    "updated": "2026-02-26T16:57:41.807Z"
+  },
+  "CVE-2025-54805": {
+    "summary": "BIG-IP Next에서 선언형 API로 가상 서버에 iRule을 적용한 경우 인스턴스 재생성 후 정리 과정에서 TMM 메모리 사용량이 늘어날 수 있습니다.",
+    "action": "SPK·CNF·Kubernetes 환경에서 선언형 API로 적용한 iRule을 확인하고 인스턴스 재생성 전후의 TMM 메모리 사용량을 비교하세요.",
+    "updated": "2026-02-26T16:57:42.319Z"
+  },
+  "CVE-2025-55670": {
+    "summary": "BIG-IP Next CNF, SPK 및 BIG-IP Next for Kubernetes에서 특정 API 호출이 반복되면 트래픽 처리 프로세스인 TMM이 종료될 수 있습니다.",
+    "action": "사용 중인 제품별로 영향 버전을 확인하고 API 호출 추이와 TMM 종료 이력을 대조하세요.",
+    "updated": "2026-02-26T16:57:42.855Z"
+  },
+  "CVE-2025-41430": {
+    "summary": "BIG-IP SSL Orchestrator를 활성화한 환경에서 특정 트래픽을 처리하는 동안 TMM이 종료될 수 있습니다.",
+    "action": "SSL Orchestrator를 사용하는 장비의 소프트웨어 버전과 TMM 종료 이력을 확인하세요.",
+    "updated": "2026-02-26T16:57:43.365Z"
+  },
+  "CVE-2025-61938": {
+    "summary": "BIG-IP Advanced WAF 또는 ASM의 Data Guard 보호 적용 설정에 1,024자를 초과하는 URL이 있으면 bd 프로세스가 반복해서 종료될 수 있습니다.",
+    "action": "Data Guard의 Protection Enforcement에 등록된 URL 길이를 확인하세요. 수동 등록 항목과 Policy Builder가 자동 생성한 항목을 모두 점검하세요.",
+    "updated": "2026-02-26T16:57:43.798Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3"
+    ]
+  },
+  "CVE-2025-58424": {
+    "summary": "BIG-IP가 메시지 무결성을 보호하지 않는 프로토콜의 트래픽을 처리할 때 데이터가 손상되거나 무단으로 변경될 수 있습니다.",
+    "action": "서비스별로 메시지 무결성 보호 여부를 확인하고 보호 기능이 없는 통신 구간부터 장비 버전과 F5 공지를 대조하세요.",
+    "updated": "2026-02-26T16:57:44.249Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-55036": {
+    "summary": "BIG-IP SSL Orchestrator에서 명시적 포워드 프록시와 프록시 CONNECT 기능을 함께 사용하면 메모리가 손상될 수 있습니다.",
+    "action": "명시적 포워드 프록시용 가상 서버를 식별하고 해당 서버에서 프록시 CONNECT 기능도 켜져 있는지 확인하세요.",
+    "updated": "2026-02-26T16:57:44.982Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.3 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.3",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-59781": {
+    "summary": "BIG-IP 또는 BIG-IP Next CNF 가상 서버에서 DNS 캐시를 사용할 때 일부 DNS 질의로 메모리 사용량이 증가할 수 있습니다.",
+    "action": "DNS 캐시를 적용한 가상 서버의 질의량과 메모리 사용 추이를 비교하고 제품별 영향 버전을 확인하세요.",
+    "updated": "2026-02-26T16:57:45.910Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-47150": {
+    "summary": "F5OS에서 SNMP를 구성한 경우 일부 요청으로 SNMP의 메모리 사용량이 증가할 수 있습니다. 어플라이언스와 섀시 모두 해당됩니다.",
+    "action": "F5OS의 SNMP 사용 여부와 메모리 사용 추이를 확인하고 어플라이언스와 섀시의 영향 버전을 각각 대조하세요.",
+    "updated": "2026-02-26T16:57:46.426Z"
+  },
+  "CVE-2025-46706": {
+    "summary": "가상 서버에 HTTP::respond를 사용하는 iRule을 연결하면 특정 요청을 처리할 때 메모리 사용량이 증가할 수 있습니다.",
+    "action": "해당 명령을 쓰는 iRule의 연결 대상과 메모리 사용 추이를 점검하세요. BIG-IP Next SPK와 CNF도 영향 목록에 포함됩니다.",
+    "updated": "2026-02-26T16:57:46.858Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-55669": {
+    "summary": "BIG-IP 가상 서버에 Advanced WAF 또는 ASM 보안 정책과 서버 측 HTTP/2 프로파일을 함께 적용하면 TMM이 종료될 수 있습니다.",
+    "action": "보안 정책을 사용하는 가상 서버에서 백엔드 연결용 HTTP/2 프로파일의 적용 여부와 TMM 종료 기록을 확인하세요.",
+    "updated": "2026-02-26T16:57:47.375Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-48008": {
+    "summary": "가상 서버의 TCP 프로파일에서 Multipath TCP(MPTCP)를 활성화하면 특정 조건에서 TMM이 종료될 수 있습니다.",
+    "action": "가상 서버에 실제로 연결된 TCP 프로파일의 MPTCP 설정을 점검하세요. BIG-IP와 BIG-IP Next SPK·CNF의 영향 버전을 각각 확인하세요.",
+    "updated": "2026-02-26T16:57:47.829Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-58153": {
+    "summary": "High-Speed Bridge(HSB)가 탑재된 BIG-IP 하드웨어에서 특정 트래픽 조건이 겹치면 HSB가 응답하지 않을 수 있습니다.",
+    "action": "장비별 HSB 탑재 여부를 확인하고 해당 플랫폼의 동작 중단 기록과 F5 공지의 영향 범위를 대조하세요.",
+    "updated": "2026-02-26T16:57:48.314Z",
+    "fixes": "BIG-IP 17.5.1 · 17.1.0 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "17.5.1",
+      "17.1.0",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-60016": {
+    "summary": "가상 서버의 SSL 프로파일에서 DH 그룹에 Brainpool 타원곡선을 사용하면 특정 트래픽으로 TMM이 종료될 수 있습니다.",
+    "action": "사용 중인 SSL 프로파일이 참조하는 Cipher Rule과 Cipher Group에 Brainpool 곡선이 포함되는지 확인하세요.",
+    "updated": "2026-02-26T16:57:48.740Z"
+  },
+  "CVE-2025-59478": {
+    "summary": "BIG-IP AFM의 서비스 거부 공격 방어 프로파일을 가상 서버에 적용한 경우 특정 요청으로 TMM이 종료될 수 있습니다.",
+    "action": "AFM DoS 보호 프로파일이 연결된 가상 서버를 파악하고 TMM 종료 이력과 설치 버전을 확인하세요.",
+    "updated": "2026-02-26T16:57:49.234Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-58474": {
+    "summary": "BIG-IP Advanced WAF의 SSRF 방어 또는 NGINX App Protect의 Bot Defense를 사용하는 환경에서 신규 클라이언트 요청 처리가 중단될 수 있습니다.",
+    "action": "BIG-IP의 SSRF 방어 정책과 NGINX의 Bot Defense 사용 여부를 따로 확인하고 해당 서비스의 신규 요청 처리 이력을 점검하세요.",
+    "updated": "2026-02-26T16:57:49.873Z"
+  },
+  "CVE-2025-47148": {
+    "summary": "BIG-IP가 SAML 서비스 제공자와 인증 제공자 역할을 동시에 수행하고 접근 정책에서 통합 로그아웃을 사용하면 메모리 사용량이 증가할 수 있습니다.",
+    "action": "동일 장비가 SAML SP와 IdP를 겸하는지 확인하고 해당 접근 정책의 SLO 설정과 메모리 사용 추이를 점검하세요.",
+    "updated": "2026-02-26T16:57:50.427Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-59269": {
+    "summary": "BIG-IP 관리 화면의 저장형 스크립트 삽입(XSS) 취약점으로 현재 로그인한 사용자의 권한으로 브라우저에서 스크립트가 실행될 수 있습니다.",
+    "action": "관리 화면 접근 권한과 최근 변경 이력을 검토하고 설치 버전에 적용할 수 있는 수정 사항을 F5 공지에서 확인하세요.",
+    "updated": "2026-02-26T16:57:50.899Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-59268": {
+    "summary": "BIG-IP 관리 화면의 일부 경로에서 인증 없이 정적 정보를 조회할 수 있습니다. F5는 노출되는 내용을 비민감 정보로 분류합니다.",
+    "action": "관리 화면에 접근할 수 있는 네트워크 범위를 확인하고 관리 인터페이스가 불필요하게 외부에 노출되지 않도록 제한하세요.",
+    "updated": "2026-02-26T16:57:51.222Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-53474": {
+    "summary": "BIG-IP 가상 서버에 ILX::call을 사용하는 iRule을 연결한 경우 특정 트래픽을 처리하다가 TMM이 종료될 수 있습니다.",
+    "action": "ILX::call을 사용하는 iRule과 연결 대상 가상 서버를 확인하고 TMM 종료 이력 및 F5의 영향 버전을 대조하세요.",
+    "updated": "2026-02-26T16:57:51.541Z",
+    "fixes": "BIG-IP 21.0.0 · 17.5.1.3 · 17.1.3 · 16.1.6.1 · 15.1.10.8",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html",
+    "fixedTMOS": [
+      "21.0.0",
+      "17.5.1.3",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ]
+  },
+  "CVE-2025-53859": {
+    "summary": "NGINX Plus와 Open Source에서 특정 SMTP 인증 구성을 사용할 때 인증 처리 중 메모리 일부가 노출될 수 있습니다.",
+    "action": "SMTP 모듈이 포함된 빌드인지 확인하세요. smtp_auth에 none이 설정되고 인증 서버가 Auth-Wait 응답 헤더를 보내는 경우가 점검 대상입니다.",
+    "updated": "2025-11-04T21:12:39.856Z"
+  },
+  "CVE-2025-54500": {
+    "summary": "BIG-IP와 BIG-IP Next 계열의 HTTP/2 처리 문제로 동시 스트림 수 제한이 제대로 작동하지 않아 서비스가 중단될 수 있습니다.",
+    "action": "CVE 영향 범위와 BIG-IP 릴리스 노트의 수정 버전 표기가 일부 일치하지 않습니다. MyF5 또는 지원팀에 사용 중인 빌드의 적용 여부를 확인하세요. HTTP/2 가상 서버를 확인하세요. BIG-IP Next SPK·CNF와 Kubernetes 환경에서는 F5SPKIngressHTTP2 리소스 사용 여부도 점검하세요.",
+    "updated": "2025-11-03T20:06:30.935Z",
+    "conflict": [
+      "21.0.0",
+      "17.5.1.2",
+      "17.1.3",
+      "16.1.6.1",
+      "15.1.10.8"
+    ],
+    "reviewSource": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-5-1-5.html"
+  },
+  "CVE-2025-48500": {
+    "summary": "macOS용 F5 VPN 브라우저 클라이언트 설치 파일의 무결성 확인이 누락돼 로컬 파일에 접근할 수 있는 인증 사용자가 설치 패키지를 바꿀 수 있습니다.",
+    "action": "macOS 단말에 배포하는 VPN 설치 패키지의 출처와 무결성을 확인하고 로컬 파일 변경 권한을 점검하세요.",
+    "updated": "2026-02-26T17:48:40.742Z"
+  },
+  "CVE-2025-46405": {
+    "summary": "BIG-IP APM 가상 서버에서 Network Access를 구성한 경우 특정 트래픽으로 TMM이 종료될 수 있습니다.",
+    "action": "Network Access를 사용하는 APM 가상 서버의 적용 정책과 TMM 종료 이력을 확인하고 설치 버전을 대조하세요.",
+    "updated": "2025-08-13T15:06:01.091Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-52585": {
+    "summary": "BIG-IP LTM의 Client SSL 프로파일에서 SSL Forward Proxy와 익명 Diffie-Hellman(ADH) 암호군을 함께 활성화하면 TMM이 종료될 수 있습니다.",
+    "action": "SSL Forward Proxy를 사용하는 가상 서버에서 연결된 Client SSL 프로파일이 ADH 암호군을 허용하는지 확인하세요.",
+    "updated": "2025-08-13T19:43:53.673Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-54809": {
+    "summary": "Android용 F5 Access 3.1.2 미만 버전은 HTTPS 연결 시 원격 접속 대상의 신원을 검증하지 않습니다.",
+    "action": "Android 단말에 설치된 F5 Access 버전을 확인하고 3.1.2 미만인 단말을 우선 업데이트하세요.",
+    "updated": "2025-08-13T14:59:48.855Z"
+  },
+  "CVE-2025-41431": {
+    "summary": "BIG-IP 가상 서버에서 연결 미러링을 사용하는 경우 해당 트래픽 그룹의 대기 장비에서 TMM이 종료될 수 있습니다.",
+    "action": "연결 미러링을 사용하는 가상 서버별로 트래픽 그룹을 확인하고 대기 장비의 TMM 종료 이력을 점검하세요.",
+    "updated": "2025-05-08T13:03:33.148Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-31644": {
+    "summary": "Appliance 모드의 BIG-IP에서 인증된 관리자가 iControl REST 또는 tmsh를 통해 허용 범위를 벗어난 시스템 명령을 실행할 수 있습니다.",
+    "action": "Appliance 모드가 설정된 장비에서 관리자 권한 보유 계정과 iControl REST 및 tmsh 사용 이력을 확인하세요.",
+    "updated": "2026-11-03T22:02:58.528Z"
+  },
+  "CVE-2025-35995": {
+    "summary": "URL 분류 라이선스가 있는 BIG-IP PEM에서 URL 분류 정책이나 urlcat 명령을 쓰는 iRule을 가상 서버에 적용하면 TMM이 종료될 수 있습니다.",
+    "action": "URL 분류 라이선스가 적용된 장비를 확인하고 가상 서버별 URL 분류 정책과 iRule의 urlcat 사용 여부를 점검하세요.",
+    "updated": "2025-05-08T13:04:34.901Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-36525": {
+    "summary": "BIG-IP APM 가상 서버에 PingAccess 프로파일을 적용한 경우 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "APM 가상 서버별 PingAccess 프로파일 연결 여부와 TMM 비정상 종료 이력을 확인하세요.",
+    "updated": "2025-05-08T13:05:01.013Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-36504": {
+    "summary": "HTTP/2 httprouter 프로파일을 적용한 가상 서버에서 응답 처리 중 메모리 사용량이 증가할 수 있습니다.",
+    "action": "가상 서버에 연결된 HTTP/2 프로파일의 종류와 메모리 사용 추이를 확인하세요.",
+    "updated": "2025-05-08T13:05:39.886Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.6"
+    ]
+  },
+  "CVE-2025-41414": {
+    "summary": "가상 서버에서 클라이언트와 서버 양쪽에 HTTP/2 프로파일을 적용하면 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "클라이언트 측과 서버 측 모두 HTTP/2를 사용하는 가상 서버를 파악하고 TMM 종료 이력을 확인하세요.",
+    "updated": "2025-05-08T13:06:27.107Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-41433": {
+    "summary": "BIG-IP Message Routing 가상 서버에 SIP MRF의 ALG 프로파일을 적용한 경우 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "Message Routing 가상 서버별 SIP ALG 프로파일과 TMM 비정상 종료 이력을 확인하세요.",
+    "updated": "2025-05-08T13:23:07.562Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-46265": {
+    "summary": "F5OS에서 LDAP, RADIUS 또는 TACACS+로 인증한 사용자에게 의도한 것보다 높은 권한의 역할이 부여될 수 있습니다.",
+    "action": "원격 인증 서버의 역할 매핑과 로그인 후 F5OS에서 실제로 부여된 권한을 대조하세요.",
+    "updated": "2026-02-26T18:28:43.559Z"
+  },
+  "CVE-2025-43878": {
+    "summary": "F5OS-A와 F5OS-C의 Appliance 모드에서 Administrator 또는 Resource Administrator가 진단 기능을 통해 모드의 제한을 벗어날 수 있습니다.",
+    "action": "Appliance 모드 사용 여부와 두 역할을 가진 계정의 CLI 진단 기능 사용 이력을 확인하세요.",
+    "updated": "2026-02-26T18:28:43.890Z"
+  },
+  "CVE-2025-36557": {
+    "summary": "가상 서버에 연결한 HTTP 프로파일에서 Enforce RFC Compliance 옵션을 켜면 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "해당 옵션을 사용하는 HTTP 프로파일과 연결된 가상 서버를 확인하고 TMM 종료 기록을 점검하세요.",
+    "updated": "2025-05-19T22:39:58.170Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-41399": {
+    "summary": "가상 서버에 SCTP 프로파일을 적용한 경우 요청 처리 중 메모리 사용량이 증가할 수 있습니다.",
+    "action": "SCTP 서비스를 제공하는 가상 서버와 장비의 메모리 사용 추이를 확인하세요.",
+    "updated": "2025-05-08T13:23:51.078Z"
+  },
+  "CVE-2025-1695": {
+    "summary": "NGINX Unit 1.34.2 미만에서 Java 모듈을 사용하면 요청 처리 중 무한 루프로 CPU 사용량이 증가해 서비스가 저하될 수 있습니다. 영향은 데이터 영역에 한정됩니다.",
+    "action": "NGINX Unit의 설치 버전과 Java 모듈 사용 여부를 확인하고 애플리케이션의 CPU 사용 추이를 점검하세요.",
+    "updated": "2025-03-04T16:33:18.911Z"
+  },
+  "CVE-2025-23419": {
+    "summary": "NGINX Open Source와 NGINX Plus에서 여러 서버 블록이 같은 IP와 포트를 공유할 때 TLS 세션 재개 과정에서 클라이언트 인증서 검증이 생략될 수 있습니다.",
+    "action": "기본 서버가 클라이언트 인증서 인증과 함께 TLS 세션 티켓 또는 SSL 세션 캐시를 사용하는지 확인하세요.",
+    "updated": "2026-01-23T20:09:28.384Z"
+  },
+  "CVE-2025-23413": {
+    "summary": "BIG-IP Next Central Manager의 웹 화면이나 API에서 로컬 계정으로 로그인할 때 pgaudit 로그에 민감한 정보가 남을 수 있습니다.",
+    "action": "로컬 인증 사용 여부와 pgaudit 로그의 열람 권한, 보관 위치 및 외부 전송 범위를 확인하세요.",
+    "updated": "2025-02-12T19:41:06.310Z"
+  },
+  "CVE-2025-20029": {
+    "summary": "BIG-IP iControl REST와 tmsh의 저장 기능에서 인증된 사용자가 임의의 시스템 명령을 실행할 수 있습니다.",
+    "action": "관리 API와 tmsh의 사용 권한을 확인하고 설정 저장 이력을 승인된 변경 내역과 대조하세요.",
+    "updated": "2026-02-26T19:09:22.320Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2.1 · 16.1.5.2 · 15.1.10.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2.1",
+      "16.1.5.2",
+      "15.1.10.6"
+    ]
+  },
+  "CVE-2025-24319": {
+    "summary": "BIG-IP Next Central Manager에서 API 요청을 처리할 때 해당 노드의 Kubernetes 서비스가 종료될 수 있습니다.",
+    "action": "Central Manager 노드의 Kubernetes 서비스 중단 이력과 같은 시간대의 API 요청 기록을 대조하세요.",
+    "updated": "2025-02-12T19:41:06.452Z"
+  },
+  "CVE-2025-24320": {
+    "summary": "BIG-IP 웹 관리 화면에서 저장형 XSS로 로그인한 사용자의 권한으로 스크립트가 실행될 수 있습니다. 기존 CVE-2024-31156 수정이 불완전해 발생한 문제입니다.",
+    "action": "CVE-2024-31156 조치를 마친 장비도 이번 공지의 영향 버전과 수정 범위를 다시 확인하세요.",
+    "updated": "2026-02-26T19:09:22.860Z"
+  },
+  "CVE-2025-24497": {
+    "summary": "BIG-IP PEM 가상 서버에서 URL 분류 기능을 사용하면 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "URL 분류를 적용한 가상 서버와 TMM 비정상 종료 이력을 확인하세요.",
+    "updated": "2025-02-12T19:41:06.596Z"
+  },
+  "CVE-2025-24312": {
+    "summary": "BIG-IP AFM에서 IPS를 활성화하고 프로토콜 검사 프로파일을 적용한 경우 트래픽 처리 중 CPU 사용량이 증가할 수 있습니다.",
+    "action": "IPS 활성화 여부와 가상 서버, 방화벽 규칙 또는 정책의 검사 프로파일 적용 상태를 확인하세요.",
+    "updated": "2025-02-12T20:51:33.854Z"
+  },
+  "CVE-2025-22846": {
+    "summary": "Message Routing 가상 서버에 SIP Session과 Router ALG 프로파일을 함께 적용한 경우 TMM이 종료될 수 있습니다.",
+    "action": "두 SIP 프로파일을 함께 사용하는 가상 서버와 TMM 비정상 종료 이력을 확인하세요.",
+    "updated": "2025-02-12T20:51:34.054Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-23412": {
+    "summary": "BIG-IP 가상 서버에 APM Access Profile을 연결한 경우 요청 처리 중 TMM이 종료될 수 있습니다.",
+    "action": "APM 접근 프로파일이 연결된 가상 서버를 파악하고 TMM 종료 이력을 점검하세요.",
+    "updated": "2025-02-10T16:48:46.185Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-23239": {
+    "summary": "BIG-IP Appliance 모드에서 높은 권한으로 인증된 사용자가 iControl REST를 통해 권한 경계를 넘어 시스템 명령을 실행할 수 있습니다.",
+    "action": "Appliance 모드 여부와 고권한 계정의 관리 API 사용 범위 및 호출 이력을 확인하세요.",
+    "updated": "2026-02-26T19:09:23.346Z"
+  },
+  "CVE-2025-24326": {
+    "summary": "BIG-IP Advanced WAF 또는 ASM에서 Behavioral DoS의 TLS Signatures 기능을 사용하면 메모리 사용량이 증가할 수 있습니다.",
+    "action": "행위 기반 DoS 방어 설정에서 TLS Signatures 사용 여부와 장비 메모리 사용 추이를 확인하세요.",
+    "updated": "2025-02-05T18:16:56.908Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-20045": {
+    "summary": "BIG-IP Message Routing 가상 서버에서 Passthru Mode를 켠 SIP Session ALG 프로파일과 SIP Router ALG 프로파일을 함께 사용하면 TMM이 종료될 수 있습니다.",
+    "action": "두 SIP 프로파일의 연결 여부와 Session ALG의 Passthru Mode 설정을 확인하세요.",
+    "updated": "2025-02-05T18:19:21.293Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-22891": {
+    "summary": "BIG-IP PEM 제어 영역의 리스너 가상 서버에 Diameter Endpoint 프로파일을 적용하면 신규 연결 처리가 중단되고 메모리 사용량이 증가할 수 있습니다.",
+    "action": "Diameter를 처리하는 PEM 리스너의 프로파일을 확인하고 신규 연결 성공률과 메모리 변화를 함께 점검하세요.",
+    "updated": "2025-02-05T18:21:12.073Z"
+  },
+  "CVE-2025-20058": {
+    "summary": "BIG-IP 가상 서버에서 메시지 라우팅 프로파일을 사용할 때 트래픽 처리 중 메모리 사용량이 증가할 수 있습니다.",
+    "action": "메시지 라우팅 프로파일이 연결된 가상 서버를 파악하고 메모리 사용 추이를 확인하세요.",
+    "updated": "2025-02-12T20:51:34.243Z"
+  },
+  "CVE-2025-23415": {
+    "summary": "Windows, macOS, Linux의 BIG-IP APM 브라우저 기반 VPN 연결에서 단말 검사 데이터의 검증이 불충분해 접근 정책의 단말 검사를 우회할 수 있습니다.",
+    "action": "브라우저 기반 Network Access VPN의 단말 검사 정책을 확인하고 운영체제별 접속 승인 이력을 검토하세요.",
+    "updated": "2025-02-12T20:51:34.425Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.2 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.2",
+      "16.1.5"
+    ]
+  },
+  "CVE-2025-21091": {
+    "summary": "BIG-IP에서 SNMP v1 또는 v2c를 비활성화한 상태에서도 특정 요청을 처리할 때 메모리 사용량이 증가할 수 있습니다.",
+    "action": "SNMP v1과 v2c의 비활성화 여부를 각각 확인하고 메모리 사용 추이를 점검하세요.",
+    "updated": "2025-02-05T18:22:41.726Z"
+  },
+  "CVE-2025-21087": {
+    "summary": "가상 서버에 Client SSL 또는 Server SSL 프로파일을 적용하거나 DNSSEC 서명을 사용하는 경우 메모리와 CPU 사용량이 증가할 수 있습니다.",
+    "action": "SSL 프로파일을 연결한 가상 서버와 DNSSEC 서명 사용 범위를 각각 확인하고 장비 자원 사용 추이를 점검하세요.",
+    "updated": "2025-02-05T18:24:18.086Z"
+  },
+  "CVE-2024-45844": {
+    "updated": "2024-10-21T13:14:15.515Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1.4 · 16.1.5 · 15.1.10.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1.4",
+      "16.1.5",
+      "15.1.10.5"
+    ]
+  },
+  "CVE-2024-22389": {
+    "updated": "2024-08-16T18:11:12.661Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-25560": {
+    "updated": "2024-08-01T23:44:09.627Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4"
+    ]
+  },
+  "CVE-2024-33608": {
+    "updated": "2024-08-02T02:36:04.307Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4"
+    ]
+  },
+  "CVE-2024-23805": {
+    "updated": "2025-05-12T15:06:55.185Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.10"
+    ]
+  },
+  "CVE-2024-21789": {
+    "updated": "2025-04-24T15:16:16.085Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1"
+    ]
+  },
+  "CVE-2024-23308": {
+    "updated": "2024-08-01T22:59:32.144Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1"
+    ]
+  },
+  "CVE-2024-24775": {
+    "updated": "2024-08-16T18:09:20.275Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.10"
+    ]
+  },
+  "CVE-2024-21763": {
+    "updated": "2024-11-06T21:43:36.578Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.10"
+    ]
+  },
+  "CVE-2024-23982": {
+    "updated": "2024-08-21T15:47:02.775Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.3.4 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.3.4",
+      "15.1.10"
+    ]
+  },
+  "CVE-2024-23314": {
+    "updated": "2024-08-27T15:25:06.327Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-22374": {
+    "updated": "2025-03-26T17:51:00.789Z",
+    "fixes": "BIG-IP 17.1.1 · 17.1.0 · 16.1.3.4 · 15.1.8.2 · 14.1.5.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.1.1",
+      "17.1.0",
+      "16.1.3.4",
+      "15.1.8.2",
+      "14.1.5.4"
+    ]
+  },
+  "CVE-2024-22093": {
+    "updated": "2025-05-02T15:34:34.574Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-23979": {
+    "updated": "2024-08-01T23:13:08.549Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-39778": {
+    "updated": "2024-08-14T14:53:18.084Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.5"
+    ]
+  },
+  "CVE-2024-21771": {
+    "updated": "2025-03-24T19:08:35.051Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-23976": {
+    "updated": "2024-08-01T23:13:08.251Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-41723": {
+    "updated": "2024-08-16T19:06:02.769Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.5"
+    ]
+  },
+  "CVE-2024-41164": {
+    "updated": "2024-08-14T14:53:16.759Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.5 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.5",
+      "15.1.10"
+    ]
+  },
+  "CVE-2024-21782": {
+    "updated": "2025-05-12T15:06:26.760Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-23603": {
+    "updated": "2024-08-01T23:06:25.301Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1 · 16.1.4 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-17-1-2-2.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1",
+      "16.1.4",
+      "15.1.10"
+    ]
+  },
+  "CVE-2022-41983": {
+    "updated": "2025-05-08T18:08:24.000Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3.1 · 15.1.7 · 14.1.5.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3.1",
+      "15.1.7",
+      "14.1.5.1"
+    ]
+  },
+  "CVE-2022-34655": {
+    "updated": "2024-09-16T23:10:45.137Z",
+    "fixes": "BIG-IP 16.1.0 · 16.0.1.1 · 15.1.6.1 · 14.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "16.0.1.1",
+      "15.1.6.1",
+      "14.1.5"
+    ]
+  },
+  "CVE-2022-35735": {
+    "updated": "2024-09-17T01:47:08.345Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3.1 · 15.1.6.1 · 14.1.5.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3.1",
+      "15.1.6.1",
+      "14.1.5.1"
+    ]
+  },
+  "CVE-2022-34862": {
+    "updated": "2024-09-17T02:37:29.850Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3.1 · 15.1.6.1 · 14.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3.1",
+      "15.1.6.1",
+      "14.1.5"
+    ]
+  },
+  "CVE-2022-34651": {
+    "updated": "2024-09-16T18:43:57.619Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3.1 · 15.1.6.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3.1",
+      "15.1.6.1"
+    ]
+  },
+  "CVE-2022-35236": {
+    "updated": "2024-09-17T03:34:00.060Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.6.1 · 14.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.6.1",
+      "14.1.5"
+    ]
+  },
+  "CVE-2022-35240": {
+    "updated": "2024-09-17T03:47:45.147Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.6.1 · 14.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.6.1",
+      "14.1.5"
+    ]
+  },
+  "CVE-2022-34865": {
+    "updated": "2024-09-16T16:52:55.307Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.6.1 · 14.1.5 · 12.1.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.6.1",
+      "14.1.5",
+      "12.1.6"
+    ]
+  },
+  "CVE-2022-41694": {
+    "updated": "2025-05-08T18:12:35.198Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3 · 15.1.6.1 · 14.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3",
+      "15.1.6.1",
+      "14.1.5"
+    ]
+  },
+  "CVE-2022-34844": {
+    "updated": "2024-09-16T20:58:07.964Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3.1 · 15.1.6.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3.1",
+      "15.1.6.1"
+    ]
+  },
+  "CVE-2022-28705": {
+    "updated": "2024-09-16T19:51:17.460Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-26071": {
+    "updated": "2024-09-17T00:26:30.945Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-35243": {
+    "updated": "2024-09-16T22:15:58.079Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.3 · 15.1.5.1 · 14.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.3",
+      "15.1.5.1",
+      "14.1.5"
+    ]
+  },
+  "CVE-2022-26130": {
+    "updated": "2024-09-16T19:20:24.533Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-28716": {
+    "updated": "2024-09-17T02:51:57.041Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-27189": {
+    "updated": "2024-09-17T03:53:54.726Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-26415": {
+    "updated": "2024-09-17T03:53:56.343Z",
+    "fixes": "BIG-IP 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-28707": {
+    "updated": "2024-09-17T03:03:23.310Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6"
+    ]
+  },
+  "CVE-2022-28706": {
+    "updated": "2024-09-17T01:26:21.319Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2 · 15.1.5.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2",
+      "15.1.5.1"
+    ]
+  },
+  "CVE-2022-26835": {
+    "updated": "2024-09-17T03:38:10.123Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-29473": {
+    "updated": "2024-09-16T16:14:02.218Z",
+    "conflict": [
+      "16.1.0",
+      "15.1.5.1",
+      "14.1.4.5",
+      "13.1.5"
+    ],
+    "reviewSource": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "action": "CVE 영향 범위와 BIG-IP 릴리스 노트의 수정 버전 표기가 일부 일치하지 않습니다. MyF5 또는 지원팀에 사용 중인 빌드의 적용 여부를 확인하세요. "
+  },
+  "CVE-2022-29479": {
+    "updated": "2024-09-17T01:01:23.864Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-28859": {
+    "updated": "2024-09-16T22:10:27.393Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.5.1 · 14.1.4.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.5.1",
+      "14.1.4.6"
+    ]
+  },
+  "CVE-2022-26340": {
+    "updated": "2024-09-17T00:46:37.820Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-29474": {
+    "updated": "2024-09-17T03:42:46.407Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-28708": {
+    "updated": "2024-09-17T01:17:01.695Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1"
+    ]
+  },
+  "CVE-2022-27659": {
+    "updated": "2024-09-17T03:43:49.467Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5.1 · 14.1.4.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5.1",
+      "14.1.4.6"
+    ]
+  },
+  "CVE-2022-26517": {
+    "updated": "2024-09-17T01:46:37.644Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.5.1 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.5.1",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-26370": {
+    "updated": "2024-09-16T23:35:57.203Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5 · 14.1.4.6",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5",
+      "14.1.4.6"
+    ]
+  },
+  "CVE-2022-28691": {
+    "updated": "2024-09-16T23:31:08.124Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2.2 · 15.1.5 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-27182": {
+    "updated": "2024-09-16T16:33:47.317Z",
+    "conflict": [
+      "17.0.0",
+      "16.1.2.2",
+      "15.1.5",
+      "14.1.4.6"
+    ],
+    "reviewSource": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-8-1.html",
+    "action": "CVE 영향 범위와 BIG-IP 릴리스 노트의 수정 버전 표기가 일부 일치하지 않습니다. MyF5 또는 지원팀에 사용 중인 빌드의 적용 여부를 확인하세요. "
+  },
+  "CVE-2022-26372": {
+    "updated": "2024-09-16T20:11:25.433Z",
+    "fixes": "BIG-IP 16.0.0 · 15.1.0.2 · 14.1.4.6 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "16.0.0",
+      "15.1.0.2",
+      "14.1.4.6",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23017": {
+    "updated": "2024-08-03T03:28:42.885Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.4.1 · 14.1.4.5 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.4.1",
+      "14.1.4.5",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23015": {
+    "updated": "2024-08-03T03:28:42.998Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.4.1 · 14.1.4.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.4.1",
+      "14.1.4.5"
+    ]
+  },
+  "CVE-2022-23012": {
+    "updated": "2024-08-03T03:28:43.027Z",
+    "fixes": "BIG-IP 15.1.4.1 · 14.1.4.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "15.1.4.1",
+      "14.1.4.5"
+    ]
+  },
+  "CVE-2021-23037": {
+    "updated": "2024-08-03T18:58:26.363Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2 · 15.1.4.1 · 14.1.4.5 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2",
+      "15.1.4.1",
+      "14.1.4.5",
+      "13.1.5"
+    ]
+  },
+  "CVE-2021-23043": {
+    "updated": "2024-08-03T18:58:26.364Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2 · 15.1.4.1 · 14.1.4.5 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2",
+      "15.1.4.1",
+      "14.1.4.5",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23030": {
+    "updated": "2024-08-03T03:28:43.077Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2 · 15.1.4.1 · 14.1.4.5 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2",
+      "15.1.4.1",
+      "14.1.4.5",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23010": {
+    "updated": "2024-08-03T03:28:43.022Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.4.1 · 14.1.4.4 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.4.1",
+      "14.1.4.4",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23019": {
+    "updated": "2024-08-03T03:28:42.867Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.2 · 15.1.4.1 · 14.1.4.4 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.2",
+      "15.1.4.1",
+      "14.1.4.4",
+      "13.1.5"
+    ]
+  },
+  "CVE-2021-23035": {
+    "updated": "2024-08-03T18:58:26.304Z",
+    "fixes": "BIG-IP 14.1.4.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "14.1.4.4"
+    ]
+  },
+  "CVE-2022-23027": {
+    "updated": "2024-08-03T03:28:43.018Z",
+    "fixes": "BIG-IP 16.0.0 · 15.1.4 · 14.1.4.4 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "16.0.0",
+      "15.1.4",
+      "14.1.4.4",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23025": {
+    "updated": "2024-08-03T03:28:43.078Z",
+    "fixes": "BIG-IP 17.0.0 · 16.1.1 · 15.1.4 · 14.1.4.4 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "17.0.0",
+      "16.1.1",
+      "15.1.4",
+      "14.1.4.4",
+      "13.1.5"
+    ]
+  },
+  "CVE-2022-23029": {
+    "updated": "2024-08-03T03:28:42.956Z",
+    "fixes": "BIG-IP 16.1.0 · 15.1.4.1 · 14.1.4.4 · 13.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-14-1-5-5.html",
+    "fixedTMOS": [
+      "16.1.0",
+      "15.1.4.1",
+      "14.1.4.4",
+      "13.1.5"
+    ]
+  },
+  "CVE-2024-32761": {
+    "updated": "2026-02-03T00:38:44.961Z",
+    "fixes": "BIG-IP 17.1.0 · 15.1.10",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "15.1.10"
+    ]
+  },
+  "CVE-2023-38138": {
+    "updated": "2024-09-27T21:58:05.063Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.0.2 · 16.1.3.5 · 15.1.9.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.0.2",
+      "16.1.3.5",
+      "15.1.9.1"
+    ]
+  },
+  "CVE-2023-38423": {
+    "updated": "2024-09-27T21:57:58.771Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.0.2 · 16.1.3.5 · 15.1.9.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.0.2",
+      "16.1.3.5",
+      "15.1.9.1"
+    ]
+  },
+  "CVE-2023-38419": {
+    "updated": "2024-10-11T14:10:01.507Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.0.2 · 16.1.3.5 · 15.1.9.1",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.0.2",
+      "16.1.3.5",
+      "15.1.9.1"
+    ]
+  },
+  "CVE-2023-40537": {
+    "updated": "2024-09-19T13:42:04.256Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-41085": {
+    "updated": "2024-09-19T13:39:51.189Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-40542": {
+    "updated": "2025-09-18T19:50:26.052Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-43746": {
+    "updated": "2024-09-18T18:38:18.822Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-42768": {
+    "updated": "2024-09-19T13:36:25.727Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-43485": {
+    "updated": "2024-09-18T20:34:33.426Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-41253": {
+    "updated": "2024-09-18T20:35:02.584Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-45219": {
+    "updated": "2024-09-18T20:34:19.946Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2023-41964": {
+    "updated": "2024-09-18T20:34:48.575Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.4 · 15.1.9",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-15-1-10-7.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.4",
+      "15.1.9"
+    ]
+  },
+  "CVE-2024-41727": {
+    "updated": "2024-08-14T17:43:47.392Z",
+    "fixes": "BIG-IP 17.1.0 · 16.1.5",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.1.0",
+      "16.1.5"
+    ]
+  },
+  "CVE-2024-31156": {
+    "updated": "2025-12-16T18:13:17.803Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1.3 · 16.1.4.3 · 15.1.10.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1.3",
+      "16.1.4.3",
+      "15.1.10.4"
+    ]
+  },
+  "CVE-2024-33604": {
+    "updated": "2024-08-02T02:36:04.349Z",
+    "fixes": "BIG-IP 17.5.0 · 17.1.1.3 · 16.1.4.3 · 15.1.10.4",
+    "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/releasenotes/related/relnote-supplement-bigip-16-1-6-1.html",
+    "fixedTMOS": [
+      "17.5.0",
+      "17.1.1.3",
+      "16.1.4.3",
+      "15.1.10.4"
+    ]
   }
 }

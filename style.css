@@ -88,3 +88,6 @@ body:has(dialog[open]){overflow:visible}body:has(dialog[open]) main{display:none
 dialog[open],#contents{position:static;display:block;overflow:visible;max-height:none;height:auto;max-width:none;width:100%;margin:0;padding:0;box-shadow:none}
 dialog::backdrop{background:white}.toolbar{padding:0 0 12px;margin-bottom:12px}.sheet{overflow:visible}tr,.unit,.line,.note{break-inside:avoid}h2,h3,h4{break-after:avoid}.sheet h4,td,th{padding:6px;font-size:9pt}#contents p{font-size:10pt}*{print-color-adjust:exact}
 }
+.headline small{color:#636e82;letter-spacing:0;font-size:11px;white-space:nowrap;margin-left:5px}
+.abstract{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+@media(max-width:680px){.headline small{display:block;margin:1px 0}.abstract{font-size:13px}}
