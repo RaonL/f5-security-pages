@@ -1,4 +1,4 @@
-import {assess,fixList} from './rules.mjs?v=8332e3d485df841e';
+import {assess,fixList} from './rules.mjs?v=a75f19a48f6c6408';
 
 export const names={affected:'영향 범위',conditional:'조건 확인',fixed:'영향 없음 명시',unknown:'미확인',other:'다른 제품'};
 export const modules='LTM APM AFM WAF DNS PEM CGNAT SSLO SWG FPS AVR AAM'.split(' ');
